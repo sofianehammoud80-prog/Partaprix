@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PartaPrix V6 · Test multi-utilisateurs</title>
+<style>
+:root{font-family:system-ui,Arial,sans-serif;color:#17352b;background:#f2f7f4}*{box-sizing:border-box}body{margin:0}header{background:#086b49;color:white;padding:20px}header>div,main{max-width:640px;margin:auto}h1{margin:0}main{padding:18px}.card{background:white;border:1px solid #d6e6dc;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #102c1710}.warning{background:#fff0cf;padding:12px;border-radius:12px}.muted{color:#53675c;font-size:14px}label{display:block;font-weight:650;margin:12px 0 5px}input,select,button{font:inherit}input,select{width:100%;padding:12px;border:1px solid #a0b9a9;border-radius:10px}button{border:0;background:#086b49;color:white;border-radius:10px;padding:12px;margin:6px 6px 0 0;font-weight:700;cursor:pointer}button.secondary{background:#e3f1e8;color:#075c3b}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none}#status{white-space:pre-wrap;font-weight:650}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid orange;outline-offset:2px}
+</style></head><body><header><div><h1>🛒 PartaPrix V6</h1><p>Groupes partagés · Test Firebase</p></div></header><main>
+<p class="warning"><strong>Prototype expérimental.</strong> Utiliser uniquement des offres fictives et des comptes de test. Aucun paiement, aucune rencontre organisée. Les règles Firestore actuelles bloquent les accès tant qu'elles n'ont pas été validées.</p>
+<p><a href="./v4-test.html">Connexion V4</a> · <a href="./index.html">Promotions V3</a></p>
+<section class="card"><h2>Compte</h2><p id="account">Chargement…</p><button id="google" class="hidden">Se connecter avec Google</button><button id="logout" class="secondary hidden">Se déconnecter</button><p id="status" role="status" aria-live="polite"></p></section>
+<section id="workspace" class="hidden"><section class="card"><h2>Créer un groupe fictif</h2>
+<label for="product">Produit</label><input id="product" maxlength="80" value="Lessive (démo)">
+<label for="city">Ville</label><input id="city" maxlength="80" value="Créteil">
+<label for="shop">Magasin fictif</label><input id="shop" maxlength="80" value="Magasin Démo A">
+<label for="mode">Mode d'achat</label><select id="mode"><option>Acheter ensemble</option><option>Acheter puis partager</option></select>
+<label for="qty">Produits dans le lot</label><input id="qty" type="number" min="2" max="20" value="3">
+<label for="total">Prix total du lot (€)</label><input id="total" type="number" min="0.01" max="10000" step="0.01" value="12">
+<label for="mine">Produits réservés par le créateur</label><input id="mine" type="number" min="1" max="20" value="1">
+<button id="create">Créer un groupe de test</button></section>
+<section class="card"><h2>Groupes partagés</h2><p class="muted">Actualisation en temps réel via Cloud Firestore. Chaque compte ne peut avoir qu'une réservation par groupe dans cette version.</p><div id="groups">Chargement…</div></section></section>
+</main>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import {getFirestore,collection,addDoc,query,limit,onSnapshot,doc,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import {firebaseConfig} from './firebase-config.js';
+const $=id=>document.getElementById(id),money=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const message=s=>{$('status').textContent=s};
+function errorMessage(e){console.error(e);return e.code==='permission-denied'?'Accès Firestore refusé : les règles de sécurité sont encore fermées. Ne les ouvrez pas sans validation.':`Erreur : ${e.code||e.message||'inconnue'}`}
+const number=id=>$(id).value.trim()===''?NaN:Number($(id).value);
+let auth,db,user=null,unsubscribe=null;
+try{
+ if(!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith('REMPLACER'))throw new Error('Configuration Firebase incomplète.');
+ const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);auth.languageCode='fr';
+ onAuthStateChanged(auth,u=>{
+   user=u;$('account').textContent=u?(u.displayName||u.email||'Compte connecté'):'Connectez-vous pour créer ou rejoindre un groupe.';
+   $('workspace').classList.toggle('hidden',!u);$('google').classList.toggle('hidden',!!u);$('logout').classList.toggle('hidden',!u);
+   if(unsubscribe){unsubscribe();unsubscribe=null}if(u)subscribe();else message('');
+ },e=>message(errorMessage(e)));
+}catch(e){message(errorMessage(e))}
+$('google').addEventListener('click',async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){message(errorMessage(e))}});
+$('logout').addEventListener('click',async()=>{try{await signOut(auth)}catch(e){message(errorMessage(e))}});
+$('create').addEventListener('click',async()=>{
+ if(!user)return message('Connexion nécessaire.');
+ const quantity=number('qty'),total=number('total'),mine=number('mine');
+ const product=$('product').value.trim(),city=$('city').value.trim(),shop=$('shop').value.trim(),mode=$('mode').value;
+ if(!product||!city||!shop||!Number.isInteger(quantity)||quantity<2||quantity>20||!Number.isInteger(mine)||mine<1||mine>quantity||!Number.isFinite(total)||total<=0||total>10000)return message('Vérifiez les champs, quantités et prix.');
+ try{
+  await addDoc(collection(db,'v6_groups'),{product,city,shop,mode,quantity,total,ownerId:user.uid,reservations:{[user.uid]:mine},reserved:mine,status:mine===quantity?'full':'open',createdAt:serverTimestamp()});
+  message('Groupe fictif créé.');
+ }catch(e){message(errorMessage(e))}
+});
+function subscribe(){
+ unsubscribe=onSnapshot(query(collection(db,'v6_groups'),limit(50)),snapshot=>{
+ const root=$('groups');root.replaceChildren();if(snapshot.empty){root.textContent='Aucun groupe de test.';return}
+ snapshot.forEach(item=>{
+  const g=item.data(),reserved=Number(g.reserved)||0,remaining=Math.max(0,(Number(g.quantity)||0)-reserved),owner=g.ownerId===user?.uid;
+  const card=document.createElement('article');card.className='card';
+  const title=document.createElement('h3');title.textContent=g.product||'Produit';card.append(title);
+  const details=document.createElement('p');details.textContent=`${g.shop||''} · ${g.city||''} · ${g.mode||''}`;card.append(details);
+  const summary=document.createElement('p');summary.textContent=`${reserved}/${g.quantity} réservés · ${remaining} restant(s) · ${money(g.total)} le lot · ${money(g.total/g.quantity)} par produit`;card.append(summary);
+  const state=document.createElement('strong');state.textContent=g.status==='confirmed'?'Organisation confirmée':remaining===0?'Complet · attente du créateur':'Ouvert';card.append(state);
+  const myReservation=g.reservations?.[user.uid]||0;
+  if(myReservation){const p=document.createElement('p');p.textContent=`Votre réservation : ${myReservation} produit(s)`;card.append(p)}
+  if(!myReservation&&remaining>0&&g.status==='open'){
+   const label=document.createElement('label');label.textContent='Quantité à réserver';const input=document.createElement('input');input.type='number';input.min='1';input.max=String(remaining);input.value='1';label.append(input);card.append(label);
+   const button=document.createElement('button');button.textContent='Réserver';button.addEventListener('click',async()=>{
+    const amount=Number(input.value);if(!Number.isInteger(amount)||amount<1)return message('Quantité invalide.');
+    button.disabled=true;
+    try{await runTransaction(db,async tx=>{
+      const ref=doc(db,'v6_groups',item.id),snap=await tx.get(ref);if(!snap.exists())throw new Error('Groupe supprimé.');
+      const x=snap.data(),left=x.quantity-x.reserved;if(x.status!=='open'||x.reservations?.[user.uid]||amount>left)throw new Error('Réservation impossible : groupe complet, quantité insuffisante ou participation existante.');
+      const reservations={...x.reservations,[user.uid]:amount},newReserved=x.reserved+amount;
+      tx.update(ref,{reservations,reserved:newReserved,status:newReserved===x.quantity?'full':'open'});
+    });message('Réservation enregistrée.')}catch(e){message(errorMessage(e))}finally{button.disabled=false}
+   });card.append(button);
+  }
+  if(owner&&g.status==='full'){
+   const button=document.createElement('button');button.textContent="Confirmer l'organisation";button.addEventListener('click',async()=>{
+    try{await runTransaction(db,async tx=>{const ref=doc(db,'v6_groups',item.id),snap=await tx.get(ref);if(!snap.exists()||snap.data().ownerId!==user.uid||snap.data().status!=='full')throw new Error('Confirmation impossible.');tx.update(ref,{status:'confirmed'})});message('Organisation confirmée.')}catch(e){message(errorMessage(e))}
+   });card.append(button)
+  }
+  root.append(card);
+ });
+ },e=>message(errorMessage(e)));
+}
+</script></body></html>
