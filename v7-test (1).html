@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#086b49"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>PartaPrix V7 · Test</title>
+<style>
+:root{font-family:system-ui,Arial,sans-serif;color:#17352b;background:#f4f8f5}*{box-sizing:border-box}body{margin:0}header{background:#086b49;color:#fff;padding:18px}header>*,main,nav{max-width:640px;margin:auto}h1,h2{margin:0 0 6px}main{padding:16px 16px 90px}.card{background:#fff;border:1px solid #d6e6dc;border-radius:16px;padding:16px;margin:12px 0}.badge{background:#ffe0b3;color:#693907;border-radius:99px;padding:4px 10px;font-weight:700;font-size:14px}.notice{background:#ffedcb;padding:12px;border-radius:12px}.price{font-size:24px;font-weight:800}label{display:block;font-weight:700;margin:10px 0 4px}input,select,button{font:inherit}input,select{width:100%;padding:12px;border:1px solid #9cb8aa;border-radius:10px;background:#fff;color:#17352b}button{border:0;background:#086b49;color:#fff;border-radius:10px;padding:11px 14px;font-weight:700;margin:8px 8px 0 0;cursor:pointer}button.alt{background:#e3f1e8;color:#075c3b}button:disabled{opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d38a21}.hidden{display:none!important}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;padding:0 8px 8px}nav button{flex:1;margin:8px 3px 0}#status{font-weight:700;position:sticky;top:0;background:#f4f8f5;padding:6px 0;margin:0}#status:empty{display:none}
+</style></head><body>
+<header><div><h1>🛒 PartaPrix</h1><div id="account">Chargement…</div><button id="auth" class="alt">Se connecter avec Google</button></div></header>
+<main>
+<p id="status" role="status"></p>
+<p class="notice">Version de test : offres et magasins fictifs, aucun paiement. Les groupes sont visibles par les personnes connectées.</p>
+<section id="promos"><label for="city">Ville</label><input id="city" maxlength="80" value="Créteil"><label for="search">Rechercher un produit</label><input id="search" placeholder="Lessive, café…"><div id="offers"></div></section>
+<section id="groups" class="hidden"><h2>Groupes, les plus récents en premier</h2><div id="list">Connectez-vous pour voir les groupes.</div></section>
+</main>
+<nav><button data-tab="promos">Promos</button><button data-tab="groups" class="alt">Groupes</button></nav>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import {getFirestore,collection,addDoc,query,orderBy,limit,onSnapshot,doc,runTransaction,serverTimestamp,deleteDoc} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import {firebaseConfig} from './firebase-config.js';
+const $=id=>document.getElementById(id),euro=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);auth.languageCode='fr';
+const offers=[['Lessive','Magasin Démo A','2 + 1 gratuit',3,12],['Café','Magasin Démo B','Le 2ᵉ à -50 %',2,15],['Shampoing','Magasin Démo C','Lot de 4',4,12],['Pâtes','Magasin Démo D','3 pour le prix de 2',3,4.8],['Jus de fruits','Magasin Démo E','Lot de 6',6,9]];
+let user=null,stop=null;
+const add=(parent,tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e};
+const say=t=>$('status').textContent=t;
+const fail=e=>{console.error(e);say(e.code==='permission-denied'?'Accès refusé par les règles Firestore.':'Erreur : '+(e.code||e.message))};
+function show(tab){for(const id of['promos','groups'])$(id).classList.toggle('hidden',id!==tab);document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('alt',b.dataset.tab!==tab));scrollTo(0,0)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+const choice=(parent,text,max)=>{const l=add(parent,'label',text),s=add(l,'select');for(let i=1;i<=max;i++)add(s,'option',String(i));return s};
+function drawOffers(){
+ const q=$('search').value.trim().toLowerCase();$('offers').replaceChildren();
+ for(const [name,shop,tag,quantity,total] of offers.filter(o=>o[0].toLowerCase().includes(q))){
+  const c=add($('offers'),'article','','card');add(c,'h2',name);add(c,'span',tag,'badge');add(c,'p',shop+' (fictif)');add(c,'div',`${euro(total)} les ${quantity}`,'price');
+  const mine=choice(c,'Combien pour vous ?',quantity-1),mode=add(add(c,'label','Mode d’achat'),'select');
+  add(mode,'option','Acheter ensemble');add(mode,'option','Acheter puis partager');
+  const b=add(c,'button','Créer un groupe');
+  b.onclick=async()=>{
+   if(!user)return say('Connectez-vous avec Google (en haut de la page).');
+   const city=$('city').value.trim(),n=Number(mine.value);if(!city)return say('Indiquez une ville.');
+   b.disabled=true;
+   try{await addDoc(collection(db,'v6_groups'),{product:name,city,shop,mode:mode.value,quantity,total,ownerId:user.uid,reservations:{[user.uid]:n},reserved:n,status:'open',createdAt:serverTimestamp()});say('Groupe créé.');show('groups')}catch(e){fail(e)}
+   b.disabled=false;
+  };
+ }
+}
+const change=async(id,work,ok)=>{try{await runTransaction(db,async tx=>{const ref=doc(db,'v6_groups',id),s=await tx.get(ref);if(!s.exists())throw new Error('Groupe supprimé.');tx.update(ref,work(s.data()))});say(ok)}catch(e){fail(e)}};
+function subscribe(){
+ stop=onSnapshot(query(collection(db,'v6_groups'),orderBy('createdAt','desc'),limit(50)),snap=>{
+  const list=$('list');list.replaceChildren();if(snap.empty)list.textContent='Aucun groupe. Créez-en un depuis une promo.';
+  snap.forEach(item=>{
+   const g=item.data(),left=g.quantity-g.reserved,mine=g.reservations?.[user.uid],c=add(list,'article','','card');
+   add(c,'h2',g.product);add(c,'p',`${g.shop}, ${g.city}. ${g.mode}.`);
+   add(c,'p',`${g.reserved}/${g.quantity} réservés, ${euro(g.total/g.quantity)} par produit`);
+   add(c,'strong',g.status==='confirmed'?'Organisation confirmée':left===0?'Complet, en attente du créateur':`Ouvert, ${left} restant(s)`);
+   if(mine)add(c,'p',`Votre part : ${mine} produit(s), ${euro(mine*g.total/g.quantity)}`);
+   if(!mine&&g.status==='open'&&left>0){
+    const s=choice(c,'Quantité à réserver',left);
+    add(c,'button','Réserver').onclick=()=>change(item.id,x=>{const n=Number(s.value),reserved=x.reserved+n;if(x.status!=='open'||x.reservations?.[user.uid]||reserved>x.quantity)throw new Error('Réservation impossible.');return{reservations:{...x.reservations,[user.uid]:n},reserved,status:reserved===x.quantity?'full':'open'}},'Réservation enregistrée.');
+   }
+   if(mine&&g.ownerId!==user.uid&&g.status!=='confirmed')add(c,'button','Quitter le groupe','alt').onclick=()=>{if(confirm('Annuler votre réservation ?'))change(item.id,x=>{const reservations={...x.reservations},n=reservations[user.uid];if(!n||x.status==='confirmed')throw new Error('Impossible de quitter ce groupe.');delete reservations[user.uid];return{reservations,reserved:x.reserved-n,status:'open'}},'Vous avez quitté le groupe.')};
+   if(g.ownerId===user.uid&&g.status==='full')add(c,'button','Confirmer l’organisation').onclick=()=>change(item.id,()=>({status:'confirmed'}),'Organisation confirmée.');
+   if(g.ownerId===user.uid)add(c,'button','Supprimer le groupe','alt').onclick=()=>{if(confirm('Supprimer ce groupe pour tous les participants ?'))deleteDoc(doc(db,'v6_groups',item.id)).then(()=>say('Groupe supprimé.')).catch(fail)};
+  });
+ },fail);
+}
+onAuthStateChanged(auth,u=>{
+ user=u;say('');$('account').textContent=u?(u.displayName||u.email):'Non connecté';$('auth').textContent=u?'Se déconnecter':'Se connecter avec Google';
+ stop?.();stop=null;if(u)subscribe();else $('list').textContent='Connectez-vous pour voir les groupes.';
+});
+$('auth').onclick=()=>(user?signOut(auth):signInWithPopup(auth,new GoogleAuthProvider())).catch(fail);
+$('search').oninput=drawOffers;drawOffers();
+</script></body></html>
