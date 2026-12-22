@@ -1,7 +1,7 @@
 // Copiez ici les valeurs exactes de Firebase > Paramètres du projet > Vos applications > Configuration.
 // Cette configuration web est publique. Ne jamais y mettre une clé de compte de service.
 export const firebaseConfig = {
-  apiKey: "REMPLACER_PAR_API_KEY_FIREBASE",
+  apiKey: "AIzaSyDepZJJLQ-BgGQxb80FqwmZwEh6YQdYd-s",
   authDomain: "partaprix.firebaseapp.com",
   projectId: "partaprix",
   storageBucket: "partaprix.firebasestorage.app",
