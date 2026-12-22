@@ -1,0 +1,11 @@
+{
+  "name": "PartaPrix",
+  "short_name": "PartaPrix",
+  "lang": "fr",
+  "start_url": "./v7-test.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f5",
+  "theme_color": "#086b49",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
