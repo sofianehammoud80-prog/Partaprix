@@ -14,7 +14,7 @@
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import {getFirestore,collection,addDoc,query,orderBy,limit,onSnapshot,doc,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import {getFirestore,collection,addDoc,query,orderBy,limit,onSnapshot,doc,runTransaction,serverTimestamp,deleteDoc} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 import {firebaseConfig} from './firebase-config.js';
 const $=id=>document.getElementById(id),euro=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);auth.languageCode='fr';
@@ -57,6 +57,7 @@ function subscribe(){
     add(c,'button','Réserver').onclick=()=>change(item.id,x=>{const n=Number(s.value),reserved=x.reserved+n;if(x.status!=='open'||x.reservations?.[user.uid]||reserved>x.quantity)throw new Error('Réservation impossible.');return{reservations:{...x.reservations,[user.uid]:n},reserved,status:reserved===x.quantity?'full':'open'}},'Réservation enregistrée.');
    }
    if(g.ownerId===user.uid&&g.status==='full')add(c,'button','Confirmer l’organisation').onclick=()=>change(item.id,()=>({status:'confirmed'}),'Organisation confirmée.');
+   if(g.ownerId===user.uid)add(c,'button','Supprimer le groupe','alt').onclick=()=>{if(confirm('Supprimer ce groupe pour tous les participants ?'))deleteDoc(doc(db,'v6_groups',item.id)).then(()=>say('Groupe supprimé.')).catch(fail)};
   });
  },fail);
 }
