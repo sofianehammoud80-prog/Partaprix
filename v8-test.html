@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PartaPrix V8 | Test</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#123b30;background:#f3f8f5}*{box-sizing:border-box}body{margin:0}header{background:#076847;color:white;padding:18px max(18px,calc((100vw - 980px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}h1{margin:0;font-size:1.6rem}header small{display:block}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:#08704d;color:white;font-weight:650}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e2f0e8;color:#075d40}main{max-width:980px;margin:auto;padding:22px 16px 90px}.notice{background:#fff1d5;border-left:4px solid #e5a500;padding:13px 15px;border-radius:8px;margin:0 0 20px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:16px 0 24px}input,select{padding:11px;border:1px solid #a9c8b8;border-radius:8px;background:white;color:#153b30;width:100%}h2{margin-top:30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}.card{background:white;border:1px solid #d2e5d9;border-radius:14px;padding:17px;box-shadow:0 2px 6px #17472a0a}.card h3{margin:0 0 8px}.badge{display:inline-block;background:#ffefd0;color:#795000;border-radius:15px;padding:4px 9px;font-size:.82rem;font-weight:700}.price{font-size:1.3rem;font-weight:800;margin:10px 0 3px}.muted{color:#56766a;font-size:.9rem}.card button{margin-top:12px;width:100%}.status{padding:12px;background:#e4f1e9;border-radius:9px;margin:14px 0}#message{min-height:1.3em}nav{display:flex;gap:8px;margin-top:18px}.hidden{display:none!important}footer{text-align:center;color:#56766a;padding:20px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e2a52a;outline-offset:2px}@media(max-width:600px){.filters{grid-template-columns:1fr}header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div><h1>🛒 PartaPrix <small>V8 · version de test</small></h1></div><div class="row"><span id="account">Visiteur</span><button id="login">Se connecter avec Google</button><button id="logout" class="secondary hidden">Se déconnecter</button></div></header>
+<main>
+<p class="notice"><strong>Prototype V8 :</strong> offres fictives et aucun paiement. La consultation est libre. La connexion et les réservations réelles nécessitent une configuration Firebase V8 sécurisée.</p>
+<div id="message" role="status" aria-live="polite"></div>
+<nav aria-label="Sections"><button id="showOffers">Promotions</button><button id="showGroups" class="secondary">Groupes</button></nav>
+<section id="offersSection"><h2>Promotions à partager</h2><div class="filters"><label>Rechercher un produit<input id="search" placeholder="Lessive, café, pâtes…"></label><label>Ville<select id="city"><option value="">Toutes les villes</option><option>Créteil</option><option>Cachan</option></select></label><label>Magasin<select id="shop"><option value="">Tous les magasins</option><option>Magasin Démo A</option><option>Magasin Démo B</option></select></label></div><div id="offers" class="grid"></div></section>
+<section id="groupsSection" class="hidden"><h2>Groupes disponibles</h2><p class="muted">La liste publique sera alimentée par la collection <code>v8_public_groups</code>, sans identifiants personnels.</p><div id="groups" class="grid"></div></section>
+</main><footer>PartaPrix V8 · Démonstration sans offres commerciales réelles</footer>
+<script type="module">
+// CONFIGURATION : recopier uniquement les valeurs publiques du projet Firebase depuis la console.
+// Ne jamais placer de clé de compte de service ou de secret serveur ici.
+const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  appId: ""
+};
+const offers = [
+ {id:'lessive',name:'Lessive',city:'Créteil',shop:'Magasin Démo A',deal:'2 + 1 gratuit',quantity:3,total:12},
+ {id:'cafe',name:'Café',city:'Créteil',shop:'Magasin Démo B',deal:'2e à -50 %',quantity:2,total:15},
+ {id:'shampoing',name:'Shampoing',city:'Cachan',shop:'Magasin Démo A',deal:'Lot de 4',quantity:4,total:12},
+ {id:'pates',name:'Pâtes',city:'Cachan',shop:'Magasin Démo B',deal:'3 pour le prix de 2',quantity:3,total:4.8}
+];
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
+const say=text=>{$('message').textContent=text};
+let currentUser=null,auth=null,db=null,firestoreApi=null;
+function card(offer){const article=document.createElement('article');article.className='card';const title=document.createElement('h3');title.textContent=offer.name;article.append(title);const badge=document.createElement('span');badge.className='badge';badge.textContent=offer.deal;article.append(badge);for(const text of [offer.shop+' · '+offer.city,`${money(offer.total)} pour ${offer.quantity} produits`]){const p=document.createElement('p');p.className='muted';p.textContent=text;article.append(p)}const price=document.createElement('p');price.className='price';price.textContent=`${money(offer.total/offer.quantity)} / produit`;article.append(price);const btn=document.createElement('button');btn.textContent='Créer un groupe';btn.addEventListener('click',()=>say(currentUser?'La création de groupes V8 sera activée après le déploiement des fonctions sécurisées.':'Connectez-vous avec Google pour créer un groupe.'));article.append(btn);return article}
+function renderOffers(){const q=$('search').value.trim().toLocaleLowerCase('fr');const list=offers.filter(o=>(!q||o.name.toLocaleLowerCase('fr').includes(q))&&(!$('city').value||o.city===$('city').value)&&(!$('shop').value||o.shop===$('shop').value));$('offers').replaceChildren(...list.map(card));if(!list.length){const p=document.createElement('p');p.textContent='Aucune offre pour ces critères.';$('offers').append(p)}}
+async function renderGroups(){const box=$('groups');box.textContent='';if(!db||!firestoreApi){box.textContent='Groupes publics indisponibles : configuration Firebase à terminer.';return}try{const {collection,getDocs,limit,query}=firestoreApi;const snapshot=await getDocs(query(collection(db,'v8_public_groups'),limit(30)));if(snapshot.empty){box.textContent='Aucun groupe public V8 pour le moment.';return}snapshot.forEach(doc=>{const g=doc.data();const a=document.createElement('article');a.className='card';const h=document.createElement('h3');h.textContent=String(g.product||'Produit');a.append(h);for(const text of [String(g.shop||'')+' · '+String(g.city||''),`Places disponibles : ${Number.isInteger(g.available)?g.available:'non renseignées'}`,`Statut : ${String(g.status||'inconnu')}`]){const p=document.createElement('p');p.textContent=text;a.append(p)}const b=document.createElement('button');b.textContent='Réserver';b.addEventListener('click',()=>say(currentUser?'Réservation V8 désactivée tant que le service sécurisé n’est pas déployé.':'Connectez-vous avec Google pour réserver.'));a.append(b);box.append(a)})}catch(e){box.textContent='Impossible de lire les groupes publics. Vérifiez les règles et la collection V8.';console.error(e)}}
+function show(which){const groups=which==='groups';$('offersSection').classList.toggle('hidden',groups);$('groupsSection').classList.toggle('hidden',!groups);$('showOffers').className=groups?'secondary':'';$('showGroups').className=groups?'':'secondary';if(groups)renderGroups()}
+$('showOffers').addEventListener('click',()=>show('offers'));$('showGroups').addEventListener('click',()=>show('groups'));for(const id of ['search','city','shop'])$(id).addEventListener(id==='search'?'input':'change',renderOffers);renderOffers();
+const configured=Object.values(firebaseConfig).every(v=>typeof v==='string'&&v.trim());
+if(configured){try{const [appMod,authMod,storeMod]=await Promise.all([import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js')]);const app=appMod.initializeApp(firebaseConfig);auth=authMod.getAuth(app);db=storeMod.getFirestore(app);firestoreApi=storeMod;authMod.onAuthStateChanged(auth,user=>{currentUser=user;$('account').textContent=user?.displayName||user?.email||'Visiteur';$('login').classList.toggle('hidden',!!user);$('logout').classList.toggle('hidden',!user)});$('login').addEventListener('click',async()=>{try{await authMod.signInWithPopup(auth,new authMod.GoogleAuthProvider())}catch(e){say('Connexion impossible : '+e.code)}});$('logout').addEventListener('click',()=>authMod.signOut(auth))}catch(e){say('Firebase indisponible : vérifiez la connexion Internet et la configuration.');console.error(e)}}else{say('Mode démonstration : renseignez la configuration Firebase pour activer la connexion Google.');$('login').addEventListener('click',()=>say('Connexion Google non configurée dans ce fichier V8.'));}
+</script>
+</body></html>
