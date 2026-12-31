@@ -6,355 +6,530 @@
 <title>PartaPrix · Les promos se partagent</title>
 <style>
 :root{
-  --bg:#FAF7F2;
-  --card:#FFFFFF;
-  --green:#14532D;
-  --green-dark:#0B3D20;
-  --green-soft:#E7F3EC;
-  --peach:#FDE8D7;
-  --peach-strong:#FBD5B5;
-  --orange:#F97316;
-  --text:#18241F;
-  --muted:#647067;
-  --border:#E5E0D8;
+  --bg:#FAF8F4;
+  --white:#FFFFFF;
+  --green:#0C5332;
+  --green-dark:#094026;
+  --green-soft:#E8F3EC;
+  --peach:#FCE4D1;
+  --orange:#F3893C;
+  --text:#131F1A;
+  --muted:#6E7973;
+  --beige:#F2EDE6;
+  --border:#EAE4DC;
   --danger:#B42318;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;
-  background:#EFEBE4;
+  background:#E8E4DC;
   color:var(--text);
-  font-family:system-ui,-apple-system,Arial,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 .app{
-  max-width:430px;
+  max-width:410px;
   min-height:100vh;
   margin:0 auto;
   background:var(--bg);
   position:relative;
-  padding-bottom:86px;
-  box-shadow:0 0 24px rgba(0,0,0,.06);
+  padding-bottom:78px;
+  box-shadow:0 0 30px rgba(0,0,0,.08);
 }
 .topbar{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:14px 16px 8px;
+  padding:16px 16px 8px;
+  position:relative;
 }
-.brand-small{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font-weight:800;
-  font-size:18px;
+.back-btn{
+  border:0;background:transparent;font-size:28px;line-height:1;
+  cursor:pointer;color:var(--text);padding:0;width:28px;text-align:left;font-weight:400;
 }
-.brand-logo{
-  width:32px;height:32px;
-  display:inline-flex;align-items:center;justify-content:center;
-  font-size:20px;
+.brand-centered{
+  display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--text);
+  position:absolute;left:50%;transform:translateX(-50%);
 }
+.brand-svg{height:32px;width:auto;display:block}
 .hero-home{
   text-align:center;
-  padding:22px 16px 14px;
+  padding:18px 16px 10px;
 }
-.hero-logo{font-size:44px;line-height:1;margin-bottom:6px}
+.hero-home .brand-svg{height:68px;margin:0 auto 6px}
 .hero-home h1{
-  margin:0;
-  font-size:32px;
-  letter-spacing:-0.5px;
+  margin:0;font-size:34px;font-weight:900;letter-spacing:-0.6px;color:#0F172A;
 }
 .hero-home p{
-  margin:6px 0 0;
-  color:#334238;
-  font-size:15px;
+  margin:4px 0 0;font-size:14.5px;font-weight:700;color:#1F2937;
 }
 .container{padding:0 16px 16px}
-.pill-select{
-  display:flex;align-items:center;gap:8px;
+.city-pill{
+  display:flex;align-items:center;justify-content:space-between;
   background:var(--green-soft);
   border-radius:14px;
-  padding:10px 14px;
-  margin:10px 0 12px;
+  padding:11px 14px;
+  margin:8px 0 12px;
+  font-weight:700;font-size:15px;color:#1F2937;
 }
-.pill-select select{
-  border:0;background:transparent;
-  font-weight:700;color:var(--green);
-  width:100%;outline:none;font-size:15px;
-}
-.search-bar{
+.city-pill .left{display:flex;align-items:center;gap:8px}
+.search-box{
   display:flex;align-items:center;gap:10px;
   background:#fff;
   border:1px solid var(--border);
   border-radius:16px;
   padding:12px 14px;
   margin-bottom:16px;
+  box-shadow:0 2px 6px rgba(0,0,0,.03);
 }
-.search-bar input{
-  border:0;outline:none;width:100%;font-size:15px;background:transparent;
+.search-box input{
+  border:0;outline:none;width:100%;font-size:15px;background:transparent;color:var(--text);
 }
-.featured-card{
+.search-box input::placeholder{color:#4B5563}
+.clear-btn{
+  border:0;background:transparent;font-size:20px;color:#6B7280;cursor:pointer;padding:0 2px;
+}
+.hero-offer{
   background:var(--peach);
   border-radius:22px;
-  padding:18px;
+  padding:16px 18px;
   display:flex;
   align-items:center;
-  gap:14px;
+  justify-content:space-between;
+  gap:12px;
   margin-bottom:18px;
+  cursor:pointer;
 }
-.featured-card img{
-  width:96px;height:96px;object-fit:contain;border-radius:16px;background:#fff;padding:6px;flex-shrink:0;
-}
-.badge-promo{
+.hero-offer-left{display:flex;align-items:center;gap:12px}
+.hero-bottle{width:82px;height:auto;display:block}
+.hero-title{font-size:22px;font-weight:900;color:#131F1A;line-height:1.15}
+.badge-wrap{position:relative;display:inline-block;margin-top:8px}
+.sparks{position:absolute;top:-16px;right:-20px;width:34px;height:24px}
+.badge-orange{
   display:inline-block;
   background:var(--orange);
   color:#fff;
   font-weight:800;
-  font-size:13px;
-  padding:5px 10px;
+  font-size:14px;
+  padding:5px 11px;
   border-radius:8px;
-  margin-top:6px;
 }
-.section-title{
-  font-size:20px;margin:8px 0 12px;
-}
-.offer-card, .group-card{
-  background:var(--card);
+.badge-orange.lg{font-size:15.5px;padding:6px 13px}
+.section-title{font-size:22px;font-weight:900;margin:12px 0 14px;color:#0F172A}
+.offer-card{
+  background:#fff;
   border:1px solid var(--border);
   border-radius:18px;
   padding:14px;
-  margin-bottom:12px;
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,.03);
 }
-.offer-row{
-  display:flex;gap:12px;align-items:center;
+.card-bottle{width:68px;height:auto;flex-shrink:0;display:block}
+.card-info{flex:1;min-width:0}
+.shop-name{font-size:17px;font-weight:900;color:#0F172A;margin-bottom:4px}
+.dist-line{
+  display:flex;align-items:center;gap:5px;font-size:13.5px;color:#374151;font-weight:600;margin-top:6px;
 }
-.offer-img{
-  width:68px;height:68px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--border);padding:4px;flex-shrink:0;
-}
-.offer-meta{flex:1;min-width:0}
-.offer-meta h3{margin:0 0 4px;font-size:16px}
-.shop-line{
-  font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;
-}
-.btn{
-  border:0;border-radius:14px;padding:13px 16px;font-weight:800;font-size:15px;cursor:pointer;
-}
-.btn-primary{
-  background:var(--green);color:#fff;width:100%;margin-top:8px;
-}
-.btn-outline{
-  background:#fff;color:var(--green);border:1.5px solid var(--green);width:100%;margin-top:8px;
-}
-.btn-alt{
-  background:var(--green-soft);color:var(--green);width:100%;margin-top:8px;
-}
-.btn-danger{
-  background:#FEE4E2;color:var(--danger);width:100%;margin-top:8px;
-}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.pill-info{
-  background:#F4F1EC;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0;display:flex;justify-content:space-between;
-}
-.pill-save{
-  background:var(--green-soft);color:var(--green);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;margin:8px 0;
-}
-.basket-progress{
-  display:flex;justify-content:center;gap:12px;font-size:28px;margin:12px 0 6px;
-}
-.basket-on{filter:none}
-.basket-off{opacity:.28;filter:grayscale(1)}
 .detail-hero{
   background:var(--peach);
   border-radius:22px;
-  padding:18px;
-  text-align:center;
+  padding:16px 18px;
+  margin-bottom:12px;
+}
+.detail-hero.flex{
+  display:flex;align-items:center;gap:16px;
+}
+.detail-bottle{width:82px;height:auto;display:block;flex-shrink:0}
+.detail-center{text-align:center;padding:18px 14px}
+.bottles-row{
+  display:flex;justify-content:center;gap:6px;margin-bottom:10px;
+}
+.bottles-row .small-bottle{width:48px;height:auto;display:block}
+.detail-big{
+  font-size:21px;font-weight:900;line-height:1.2;color:#0F172A;
+}
+.detail-price{
+  font-size:26px;font-weight:900;margin-top:2px;color:#0F172A;
+}
+.center-text{
+  text-align:center;font-weight:900;font-size:17px;margin:14px 0 8px;color:#0F172A;
+}
+.baskets-row{
+  display:flex;justify-content:center;align-items:center;gap:18px;margin:12px 0 16px;
+}
+.basket-icon{width:38px;height:auto;display:block}
+.pill-available{
+  background:var(--green-soft);
+  border-radius:12px;
+  padding:11px 14px;
+  display:flex;align-items:center;gap:10px;
+  font-weight:800;font-size:14.5px;color:#1F2937;
   margin-bottom:14px;
 }
-.detail-hero img{
-  width:112px;height:112px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;margin-bottom:8px;
+.pill-beige{
+  background:var(--beige);
+  border-radius:12px;
+  padding:11px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-weight:800;font-size:14.5px;color:#1F2937;
+  margin-bottom:10px;
 }
-.detail-title{font-size:20px;font-weight:800;margin:4px 0}
-.muted{color:var(--muted);font-size:13px}
-.status-text{font-weight:800;margin:8px 0}
-.grid-filters{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;
+.pill-beige .left{display:flex;align-items:center;gap:8px}
+.pill-save{
+  background:var(--green-soft);
+  border-radius:12px;
+  padding:11px 14px;
+  display:flex;align-items:center;gap:10px;
+  font-weight:800;font-size:14.5px;color:#1F2937;
+  margin-bottom:14px;
 }
-.grid-filters select, .grid-filters input{
-  width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);background:#fff;font:inherit;
+.btn{
+  border:0;border-radius:14px;padding:14px 16px;font-weight:800;font-size:15.5px;
+  cursor:pointer;width:100%;margin-top:10px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
 }
+.btn-green{background:var(--green);color:#fff}
+.btn-outline{background:#fff;color:#0F172A;border:1.5px solid var(--green)}
+.btn-alt{background:var(--green-soft);color:var(--green)}
+.btn-danger{background:#FEE4E2;color:var(--danger)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.note-line{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13px;color:#374151;font-weight:600;margin-top:14px;
+}
+.account-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.account-row{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:15px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-weight:800;font-size:16px;color:#0F172A;cursor:pointer;
+  box-shadow:0 1px 4px rgba(0,0,0,.02);
+}
+.account-row .left{display:flex;align-items:center;gap:12px}
+.chev{color:#374151;font-size:20px;font-weight:400}
 .bottom-nav{
   position:fixed;bottom:0;left:50%;transform:translateX(-50%);
-  width:100%;max-width:430px;
+  width:100%;max-width:410px;
   background:#fff;
-  border-top:1px solid var(--border);
+  border-top:1px solid #ECE7E0;
   display:grid;grid-template-columns:repeat(4,1fr);
-  padding:8px 4px 10px;
-  z-index:50;
+  padding:6px 4px 8px;z-index:50;
 }
 .nav-btn{
   border:0;background:transparent;
   display:flex;flex-direction:column;align-items:center;gap:3px;
-  font-size:12px;font-weight:700;color:#7A857E;cursor:pointer;
+  font-size:11.5px;font-weight:700;color:#5B6660;cursor:pointer;
 }
 .nav-btn.active{color:var(--green)}
-.nav-icon{font-size:20px;line-height:1}
+.nav-btn svg{width:23px;height:23px;display:block}
 .view{display:none}
 .view.active{display:block}
-.account-item{
-  background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px 16px;
-  display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;cursor:pointer;font-weight:700;
-}
+.hidden{display:none!important}
+/* Gestion / création groupe */
+.manage-box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;margin-top:14px}
 .form-field{margin-bottom:10px}
 .form-field label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
 .form-field input,.form-field select{
   width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);background:#fff;font:inherit;
 }
 #status{font-size:14px;font-weight:700;margin:10px 0;white-space:pre-wrap;color:var(--green)}
-.hidden{display:none!important}
 </style>
 </head>
 <body>
+
+<!-- SVG DEFS -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Logo double panier -->
+    <symbol id="logo-partaprix" viewBox="0 0 120 80">
+      <!-- Panier vert (arrière gauche) -->
+      <g fill="none" stroke="#0C5332" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 32h40l-5 34H19L14 32z"/>
+        <path d="M22 32c0-10 6-18 14-18s14 8 14 18"/>
+        <path d="M25 42v16M34 42v16M43 42v16" stroke-width="2.2"/>
+      </g>
+      <!-- Panier orange (avant droit) -->
+      <g fill="none" stroke="#F3893C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M60 36h40l-5 34H65L60 36z"/>
+        <path d="M68 36c0-10 6-18 14-18s14 8 14 18"/>
+        <path d="M71 46v16M80 46v16M89 46v16" stroke-width="2.2"/>
+      </g>
+    </symbol>
+
+    <!-- Petites étincelles orange -->
+    <symbol id="sparks" viewBox="0 0 40 30">
+      <g stroke="#F3893C" stroke-width="2.8" stroke-linecap="round">
+        <line x1="14" y1="18" x2="6" y2="10"/>
+        <line x1="22" y1="12" x2="20" y2="3"/>
+        <line x1="30" y1="14" x2="36" y2="6"/>
+      </g>
+    </symbol>
+
+    <!-- Bouteille lessive BLEUE -->
+    <symbol id="bottle-blue" viewBox="0 0 110 140">
+      <!-- Bouchon -->
+      <rect x="40" y="6" width="30" height="18" rx="4" fill="#1D5FA7"/>
+      <!-- Corps -->
+      <path d="M31 32c0-5 7-8 14-8h20c7 0 14 3 14 8l10 14v76c0 8-6 12-13 12H34c-7 0-13-4-13-12V46l10-14z"
+            fill="#FFFFFF" stroke="#DCE3EA" stroke-width="2.5"/>
+      <!-- Étiquette bleue -->
+      <rect x="28" y="62" width="54" height="34" rx="6" fill="#2B72C6"/>
+      <!-- T-shirt blanc -->
+      <path d="M45 73l8-5 4 4 4-4 8 5-4 6-4-2v12H49V77l-4 2-4-6z" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- Bouteille lessive VERTE -->
+    <symbol id="bottle-green" viewBox="0 0 110 140">
+      <!-- Bouchon -->
+      <rect x="40" y="6" width="30" height="18" rx="4" fill="#176B3D"/>
+      <!-- Corps -->
+      <path d="M31 32c0-5 7-8 14-8h20c7 0 14 3 14 8l10 14v76c0 8-6 12-13 12H34c-7 0-13-4-13-12V46l10-14z"
+            fill="#FFFFFF" stroke="#DCE3EA" stroke-width="2.5"/>
+      <!-- Étiquette verte -->
+      <rect x="28" y="62" width="54" height="34" rx="6" fill="#1C834A"/>
+      <!-- T-shirt blanc -->
+      <path d="M45 73l8-5 4 4 4-4 8 5-4 6-4-2v12H49V77l-4 2-4-6z" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- Panier de progression VERT -->
+    <symbol id="basket-green" viewBox="0 0 50 46">
+      <path d="M8 16h34l-4 24H12L8 16z" fill="#0C5332"/>
+      <path d="M15 16c0-7 4.5-11 10-11s10 4 10 11" fill="none" stroke="#0C5332" stroke-width="4" stroke-linecap="round"/>
+      <path d="M17 21v13M25 21v13M33 21v13" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Panier de progression GRIS -->
+    <symbol id="basket-grey" viewBox="0 0 50 46">
+      <path d="M8 16h34l-4 24H12L8 16z" fill="#CFD6D1"/>
+      <path d="M15 16c0-7 4.5-11 10-11s10 4 10 11" fill="none" stroke="#CFD6D1" stroke-width="4" stroke-linecap="round"/>
+      <path d="M17 21v13M25 21v13M33 21v13" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Icônes -->
+    <symbol id="ico-home" viewBox="0 0 24 24">
+      <path d="M12 3.2L3 11h2.8v9.2h4.8v-5.6h2.8v5.6h4.8V11H21L12 3.2z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <path d="M16 16l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-group" viewBox="0 0 24 24">
+      <circle cx="9" cy="8.5" r="3.2" fill="currentColor"/>
+      <path d="M3 19c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5H3z" fill="currentColor"/>
+      <circle cx="16.8" cy="9.5" r="2.6" fill="currentColor"/>
+      <path d="M14.5 19c.2-2.4 1.8-4 4.3-4 2.1 0 3.7 1.3 4.2 4h-8.5z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.8" fill="currentColor"/>
+      <path d="M4.5 20c0-4 3.3-7 7.5-7s7.5 3 7.5 7h-15z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-pin" viewBox="0 0 24 24">
+      <path d="M12 2.5c-3.8 0-6.8 3-6.8 6.8 0 5 6.8 12.2 6.8 12.2s6.8-7.2 6.8-12.2c0-3.8-3-6.8-6.8-6.8zm0 9.5a2.7 2.7 0 110-5.4 2.7 2.7 0 010 5.4z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-tag" viewBox="0 0 24 24">
+      <path d="M3 12l9-9h9v9l-9 9-9-9zm13.5-4.5a1.6 1.6 0 100 3.2 1.6 1.6 0 000-3.2z" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="ico-piggy" viewBox="0 0 24 24">
+      <path d="M5 13c0-3.3 3.1-6 7-6 3.5 0 6.3 2.1 6.9 4.8H21v3h-2.2c-.6 2-2.2 3.4-4.3 4.1V21h-3v-1.4c-2.8-.5-5.5-2.7-6.5-6.6z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="16" cy="12.5" r="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-box" viewBox="0 0 24 24">
+      <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 2.3L6.8 8 12 10.7 17.2 8 12 5.3zM6 9.6v5.7l5 2.8v-5.7L6 9.6zm7 8.5l5-2.8V9.6l-5 2.8v5.7z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="ico-bell" viewBox="0 0 24 24">
+      <path d="M12 3a6 6 0 00-6 6v4l-2 2.5h16L18 13V9a6 6 0 00-6-6zm0 18a2.2 2.2 0 002.2-2.2H9.8A2.2 2.2 0 0012 21z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 10.5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="7.6" r="1.2" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
 <div class="app">
 
-  <!-- ÉCRAN ACCUEIL -->
+  <!-- 1. ACCUEIL -->
   <section id="view-home" class="view active">
     <div class="hero-home">
-      <div class="hero-logo">🧺</div>
+      <svg class="brand-svg"><use href="#logo-partaprix"/></svg>
       <h1>PartaPrix</h1>
       <p>Les promos se partagent</p>
     </div>
     <div class="container">
-      <div class="pill-select">
-        <span>📍</span>
-        <select id="homeCitySelect" aria-label="Zone de recherche">
-          <option value="all">Toutes les villes</option>
-        </select>
+      <div class="city-pill">
+        <span class="left">
+          <svg width="18" height="18" style="color:#0C5332"><use href="#ico-pin"/></svg>
+          <select id="homeCitySelect" style="border:0;background:transparent;font:inherit;font-weight:700;color:#1F2937;outline:none;appearance:none">
+            <option value="Créteil">Créteil · 5 km</option>
+          </select>
+        </span>
+        <span style="color:#131F1A;font-size:16px">⌄</span>
       </div>
-      <div class="search-bar" onclick="goTab('search')">
-        <span>🔍</span>
-        <input id="homeSearchProxy" placeholder="Quel produit cherchez-vous ?" readonly>
+
+      <div class="search-box" onclick="goTab('search')">
+        <svg width="19" height="19" style="color:#131F1A"><use href="#ico-search"/></svg>
+        <input placeholder="Quel produit cherchez-vous ?" readonly>
       </div>
-      <div id="homeFeatured"></div>
-      <h2 class="section-title">Groupes en cours</h2>
-      <div id="homeGroupsPreview"></div>
+
+      <div class="hero-offer" onclick="openOffer('lessive-supermarche')">
+        <div class="hero-offer-left">
+          <svg class="hero-bottle"><use href="#bottle-blue"/></svg>
+          <div>
+            <div class="hero-title">Lessive ·</div>
+            <div class="badge-wrap">
+              <svg class="sparks"><use href="#sparks"/></svg>
+              <span class="badge-orange lg">2 + 1 offert</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ÉCRAN RECHERCHE -->
+  <!-- 2. RECHERCHE -->
   <section id="view-search" class="view">
     <div class="topbar">
-      <button class="btn alt" style="width:auto;padding:8px 12px" onclick="goTab('home')">←</button>
-      <div class="brand-small"><span class="brand-logo">🧺</span> PartaPrix</div>
+      <button class="back-btn" onclick="goTab('home')">‹</button>
+      <div class="brand-centered">
+        <svg class="brand-svg" style="height:28px"><use href="#logo-partaprix"/></svg>
+        PartaPrix
+      </div>
+      <span style="width:28px"></span>
     </div>
     <div class="container">
       <h2 class="section-title">Recherche</h2>
-      <div class="search-bar">
-        <span>🔍</span>
-        <input id="searchInput" placeholder="Lessive, pâtes, magasin…">
-      </div>
-      <div class="grid-filters">
-        <select id="filterStatus">
-          <option value="all">Tous les statuts</option>
-          <option value="open">Ouverts</option>
-          <option value="full">Complets</option>
-          <option value="confirmed">Confirmés</option>
-        </select>
-        <select id="filterCity">
-          <option value="all">Toutes les villes</option>
-        </select>
+      <div class="search-box">
+        <svg width="19" height="19" style="color:#131F1A"><use href="#ico-search"/></svg>
+        <input id="searchInput" value="Lessive">
+        <button class="clear-btn" onclick="clearSearch()">×</button>
       </div>
       <div id="catalogResults"></div>
     </div>
   </section>
 
-  <!-- ÉCRAN GROUPES -->
-  <section id="view-groups" class="view">
-    <div class="topbar">
-      <div class="brand-small"><span class="brand-logo">🧺</span> PartaPrix</div>
-    </div>
-    <div class="container">
-      <h2 class="section-title">Groupes synchronisés</h2>
-      <p class="muted" id="groupsSummary">Connectez-vous pour voir les groupes.</p>
-      <div class="grid-filters">
-        <select id="sortBy">
-          <option value="newest">Plus récents</option>
-          <option value="oldest">Plus anciens</option>
-          <option value="places">Plus de places</option>
-        </select>
-        <select id="groupsCityFilter">
-          <option value="all">Toutes les villes</option>
-        </select>
-      </div>
-      <button class="btn btn-outline" onclick="goTab('account'); openCreateForm()">+ Créer un groupe</button>
-      <div id="groupsList" style="margin-top:12px">Chargement…</div>
-    </div>
-  </section>
-
-  <!-- ÉCRAN DÉTAIL GROUPE / VOTRE PART -->
+  <!-- 3 & 4. GROUPE D'ACHAT / VOTRE PART -->
   <section id="view-detail" class="view">
     <div class="topbar">
-      <button class="btn alt" style="width:auto;padding:8px 12px" onclick="goTab(lastGroupTab)">←</button>
-      <div class="brand-small"><span class="brand-logo">🧺</span> PartaPrix</div>
+      <button class="back-btn" onclick="goTab('search')">‹</button>
+      <div class="brand-centered">
+        <svg class="brand-svg" style="height:28px"><use href="#logo-partaprix"/></svg>
+        PartaPrix
+      </div>
+      <span style="width:28px"></span>
     </div>
     <div class="container" id="detailContent"></div>
   </section>
 
-  <!-- ÉCRAN MON COMPTE -->
+  <!-- GROUPES -->
+  <section id="view-groups" class="view">
+    <div class="topbar">
+      <span style="width:28px"></span>
+      <div class="brand-centered">
+        <svg class="brand-svg" style="height:28px"><use href="#logo-partaprix"/></svg>
+        PartaPrix
+      </div>
+      <span style="width:28px"></span>
+    </div>
+    <div class="container">
+      <h2 class="section-title">Mes groupes</h2>
+      <p style="color:var(--muted);font-size:14px" id="groupsSummary">Connectez-vous pour voir vos groupes.</p>
+      <div id="groupsList" style="margin-top:12px">Chargement…</div>
+    </div>
+  </section>
+
+  <!-- 5. MON COMPTE -->
   <section id="view-account" class="view">
     <div class="topbar">
-      <div class="brand-small"><span class="brand-logo">🧺</span> PartaPrix</div>
+      <span style="width:28px"></span>
+      <div class="brand-centered">
+        <svg class="brand-svg" style="height:28px"><use href="#logo-partaprix"/></svg>
+        PartaPrix
+      </div>
+      <span style="width:28px"></span>
     </div>
     <div class="container">
       <h2 class="section-title">Mon compte</h2>
-      <p id="account">Chargement…</p>
-      <button id="login" class="btn btn-primary">Connexion Google</button>
-      <button id="logout" class="btn btn-alt hidden">Déconnexion</button>
-      <p id="status" role="status" aria-live="polite"></p>
 
-      <div class="account-item" onclick="openCreateForm()">
-        <span>🧺 Créer un groupe</span><span>›</span>
-      </div>
-      <div class="account-item" onclick="goTab('groups')">
-        <span>👥 Mes groupes</span><span>›</span>
+      <div class="account-list">
+        <div class="account-row" onclick="goTab('groups')">
+          <span class="left">
+            <svg width="22" height="22" style="color:#0C5332"><use href="#ico-group"/></svg>
+            Mes groupes
+          </span>
+          <span class="chev">›</span>
+        </div>
+        <div class="account-row" onclick="goTab('search')">
+          <span class="left">
+            <svg width="22" height="22" style="color:#0C5332"><use href="#ico-bell"/></svg>
+            Mes alertes
+          </span>
+          <span class="chev">›</span>
+        </div>
+        <div class="account-row" onclick="goTab('home')">
+          <span class="left">
+            <svg width="22" height="22" style="color:#0C5332"><use href="#ico-pin"/></svg>
+            Zone de recherche
+          </span>
+          <span class="chev">›</span>
+        </div>
       </div>
 
-      <div id="createBox" class="group-card hidden" style="margin-top:12px">
-        <h3 style="margin-top:0">Créer un groupe</h3>
-        <div class="form-field">
-          <label for="catalogUrl">Lien du catalogue (JSON)</label>
-          <input id="catalogUrl" type="url" value="https://gist.githubusercontent.com/sofianehammoud80-prog/f1aa9c47745b412f3af8506d2da68f13/raw/19593a6f39da77d05a56898ba86e5169db8440a9/catalogue-promos.json">
-          <button type="button" id="loadCatalogBtn" class="btn btn-alt">Charger</button>
-          <small id="promoValidity" class="muted"></small>
-        </div>
-        <div class="form-field">
-          <label for="promoSelect">Choisir une offre modèle</label>
-          <select id="promoSelect">
-            <option value="">-- Saisie manuelle --</option>
-          </select>
-        </div>
-        <input type="hidden" id="groupImageUrl" value="./images/lessive.webp">
-        <input type="hidden" id="groupUnitBasePrice" value="">
-        <input type="hidden" id="groupPromoLabel" value="">
-        <div class="form-field"><label for="product">Produit</label><input id="product" value="Lessive (démo)"></div>
-        <div class="form-field"><label for="city">Ville</label><input id="city" value="Paris"></div>
-        <div class="form-field"><label for="shop">Magasin</label><input id="shop" value="Magasin Démo A"></div>
-        <div class="form-field">
-          <label for="mode">Organisation</label>
-          <select id="mode"><option>Acheter ensemble</option><option>Acheter puis partager</option></select>
-        </div>
-        <div class="form-field"><label for="quantity">Nombre de produits</label><input id="quantity" type="number" min="2" max="20" value="3"></div>
-        <div class="form-field"><label for="total">Prix du lot (€)</label><input id="total" type="number" min="0.01" step="0.01" value="12"></div>
-        <div class="form-field"><label for="mine">Ma réservation initiale</label><input id="mine" type="number" min="1" max="20" value="1"></div>
-        <button id="create" class="btn btn-primary">Créer le groupe</button>
+      <div class="manage-box">
+        <p id="account" style="margin:0 0 8px;font-weight:800">Chargement…</p>
+        <button id="login" class="btn btn-green" style="margin-top:4px">Connexion Google</button>
+        <button id="logout" class="btn btn-alt hidden">Déconnexion</button>
+        <p id="status" role="status"></p>
+
+        <details style="margin-top:10px">
+          <summary style="font-weight:700;cursor:pointer;color:var(--green)">Créer / gérer un groupe & catalogue</summary>
+          <div style="margin-top:10px">
+            <div class="form-field">
+              <label for="catalogUrl">Lien du catalogue (JSON)</label>
+              <input id="catalogUrl" type="url" value="https://gist.githubusercontent.com/sofianehammoud80-prog/f1aa9c47745b412f3af8506d2da68f13/raw/19593a6f39da77d05a56898ba86e5169db8440a9/catalogue-promos.json">
+              <button type="button" id="loadCatalogBtn" class="btn btn-alt" style="padding:10px;margin-top:6px">Charger</button>
+              <small id="promoValidity" style="color:var(--muted)"></small>
+            </div>
+            <div class="form-field">
+              <label for="promoSelect">Offre modèle</label>
+              <select id="promoSelect"><option value="">-- Saisie manuelle --</option></select>
+            </div>
+            <div class="form-field"><label for="product">Produit</label><input id="product" value="Lessive"></div>
+            <div class="form-field"><label for="city">Ville</label><input id="city" value="Créteil"></div>
+            <div class="form-field"><label for="shop">Magasin</label><input id="shop" value="SuperMarché+"></div>
+            <div class="form-field">
+              <label for="mode">Organisation</label>
+              <select id="mode"><option>Acheter ensemble</option><option>Acheter puis partager</option></select>
+            </div>
+            <div class="form-field"><label for="quantity">Nombre de produits</label><input id="quantity" type="number" min="2" max="20" value="3"></div>
+            <div class="form-field"><label for="total">Prix du lot (€)</label><input id="total" type="number" min="0.01" step="0.01" value="12"></div>
+            <div class="form-field"><label for="mine">Ma réservation initiale</label><input id="mine" type="number" min="1" max="20" value="1"></div>
+            <button id="create" class="btn btn-green">Créer le groupe</button>
+          </div>
+        </details>
       </div>
     </div>
   </section>
 
   <!-- BARRE DE NAVIGATION BASSE -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="home" onclick="goTab('home')"><span class="nav-icon">🏠</span>Accueil</button>
-    <button class="nav-btn" data-tab="search" onclick="goTab('search')"><span class="nav-icon">🔍</span>Recherche</button>
-    <button class="nav-btn" data-tab="groups" onclick="goTab('groups')"><span class="nav-icon">👥</span>Groupes</button>
-    <button class="nav-btn" data-tab="account" onclick="goTab('account')"><span class="nav-icon">👤</span>Compte</button>
+    <button class="nav-btn active" data-tab="home" onclick="goTab('home')">
+      <svg><use href="#ico-home"/></svg>Accueil
+    </button>
+    <button class="nav-btn" data-tab="search" onclick="goTab('search')">
+      <svg><use href="#ico-search"/></svg>Recherche
+    </button>
+    <button class="nav-btn" data-tab="groups" onclick="goTab('groups')">
+      <svg><use href="#ico-group"/></svg>Groupes
+    </button>
+    <button class="nav-btn" data-tab="account" onclick="goTab('account')">
+      <svg><use href="#ico-user"/></svg>Compte
+    </button>
   </nav>
 </div>
 
@@ -365,585 +540,317 @@ import {getFirestore,collection,addDoc,query,limit,onSnapshot,doc,runTransaction
 import {firebaseConfig} from './firebase-config.js';
 
 const $=id=>document.getElementById(id);
-const money=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
-const msg=s=>{const el=$('status'); if(el) el.textContent=s;};
 const err=e=>{
   console.error(e);
-  return e.code==='permission-denied'
-    ? 'Accès refusé : opération non autorisée par les règles Firestore.'
-    : `Erreur : ${e.code||e.message||'inconnue'}`;
+  return e.code==='permission-denied' ? 'Accès refusé par les règles Firestore.' : `Erreur : ${e.code||e.message||'inconnue'}`;
 };
-const num=id=>$(id).value.trim()===''?NaN:Number($(id).value);
 
-const DEFAULT_CATALOG_URL='https://gist.githubusercontent.com/sofianehammoud80-prog/f1aa9c47745b412f3af8506d2da68f13/raw/19593a6f39da77d05a56898ba86e5169db8440a9/catalogue-promos.json';
-
-const PROMOS_MODELES=[
-  {id:'de-cecco-pates',produit:'De Cecco Pâtes',enseigne:'E.Leclerc',ville:'Paris',typePromo:'2+1 offert',nbProduits:3,prixUnitaireBase:1.59,prixLot:3.18,validite:"Jusqu'au 09/01/2027",imageUrl:'./images/pates.webp'},
-  {id:'rita-gaufres-lot-2',produit:'Rita Gaufres fourrées (Lot de 2)',enseigne:'E.Leclerc',ville:'Paris',typePromo:'Lot de 2',nbProduits:2,prixUnitaireBase:1.40,prixLot:2.79,validite:"Jusqu'au 09/01/2027",imageUrl:'./images/gaufres.webp'}
+const OFFERS_DEMO=[
+  {
+    id:'lessive-supermarche',
+    produit:'Lessive',
+    enseigne:'SuperMarché+',
+    typePromo:'2 + 1 offert',
+    dist:'0,8 km',
+    ville:'Créteil',
+    quantity:3,
+    reserved:2,
+    total:12,
+    unitBasePrice:6,
+    bottle:'#bottle-blue',
+    imageUrl:'https://sofianehammoud80-prog.github.io/Partaprix/images/lessive.webp'
+  },
+  {
+    id:'lessive-prixmalin',
+    produit:'Lessive',
+    enseigne:'PrixMalin',
+    typePromo:'Le 2ᵉ à −50 %',
+    dist:'1,9 km',
+    ville:'Créteil',
+    quantity:2,
+    reserved:1,
+    total:7.5,
+    unitBasePrice:5,
+    bottle:'#bottle-green',
+    imageUrl:'https://sofianehammoud80-prog/Partaprix/images/lessive.webp'
+  }
 ];
 
-let activeOffers=[...PROMOS_MODELES];
+let activeOffers=[...OFFERS_DEMO];
 let auth,db,user=null,stop=null,latestDocs=[];
-let currentGroupId=null;
-let lastGroupTab='groups';
-let homeCity='all';
+let selectedOffer=null,selectedGroupId=null;
 
 function goTab(tab){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   const target=$('view-'+tab)||$('view-home');
   target.classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-  if(tab==='groups') lastGroupTab='groups';
-  if(tab==='home') lastGroupTab='home';
   window.scrollTo({top:0,behavior:'instant'});
 }
 window.goTab=goTab;
 
-function openCreateForm(){
-  const box=$('createBox');
-  if(box){box.classList.remove('hidden');box.scrollIntoView({behavior:'smooth'});}
+function clearSearch(){ $('searchInput').value=''; renderCatalogResults(); }
+window.clearSearch=clearSearch;
+
+function openOffer(id){
+  selectedOffer=activeOffers.find(o=>o.id===id)||activeOffers[0];
+  selectedGroupId=null;
+  goTab('detail');
+  renderDetail();
 }
-window.openCreateForm=openCreateForm;
-
-function normalizeOffer(item,index){
-  if(!item||typeof item!=='object')return null;
-  const produit=String(item.produit||item.product||item.name||'').trim();
-  const nbProduits=Number(item.nbProduits||item.quantity||2);
-  const prixLot=Number(item.prixLot||item.total||0);
-  if(!produit||!Number.isFinite(nbProduits)||nbProduits<2||!Number.isFinite(prixLot)||prixLot<=0)return null;
-  return {
-    id:String(item.id||`offre-${index}-${produit.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`),
-    produit,
-    enseigne:String(item.enseigne||item.shop||'E.Leclerc').trim(),
-    ville:String(item.ville||item.city||'Paris').trim(),
-    typePromo:String(item.typePromo||item.promoLabel||'Promo').trim(),
-    nbProduits,
-    prixUnitaireBase:Number(item.prixUnitaireBase||item.unitBasePrice||0)||0,
-    prixLot,
-    validite:String(item.validite||item.validity||'').trim(),
-    imageUrl:String(item.imageUrl||item.image||'./images/lessive.webp').trim()||'./images/lessive.webp'
-  };
-}
-
-function getAllCities(){
-  const set=new Set();
-  activeOffers.forEach(o=>{if(o.ville)set.add(o.ville)});
-  latestDocs.forEach(d=>{const g=d.data();if(g.city)set.add(g.city)});
-  return [...set].sort();
-}
-
-function populateCitySelects(){
-  const cities=getAllCities();
-  const fill=(sel,label)=>{
-    if(!sel)return;
-    const cur=sel.value||'all';
-    sel.replaceChildren();
-    const all=document.createElement('option');
-    all.value='all';all.textContent=label;
-    sel.append(all);
-    cities.forEach(c=>{
-      const o=document.createElement('option');
-      o.value=c;o.textContent=c;
-      sel.append(o);
-    });
-    if([...sel.options].some(o=>o.value===cur))sel.value=cur;
-  };
-  fill($('homeCitySelect'),'Toutes les villes');
-  fill($('filterCity'),'Toutes les villes');
-  fill($('groupsCityFilter'),'Toutes les villes');
-}
-
-function populatePromoSelect(offers){
-  const select=$('promoSelect');
-  const validityEl=$('promoValidity');
-  if(!select)return;
-  select.replaceChildren();
-  const defaultOpt=document.createElement('option');
-  defaultOpt.value='';defaultOpt.textContent='-- Saisie manuelle --';
-  select.append(defaultOpt);
-  offers.forEach(p=>{
-    const opt=document.createElement('option');
-    opt.value=p.id;
-    opt.textContent=`${p.produit} — ${p.typePromo} (${money(p.prixLot)}) · ${p.ville}`;
-    select.append(opt);
-  });
-  if(validityEl)validityEl.textContent='';
-  populateCitySelects();
-  renderHome();
-  renderCatalogResults();
-}
-
-async function loadCatalogFromUrl(url){
-  const validityEl=$('promoValidity');
-  const cleanUrl=(url||'').trim();
-  if(!cleanUrl){
-    activeOffers=[...PROMOS_MODELES];
-    populatePromoSelect(activeOffers);
-    return;
-  }
-  try{
-    const res=await fetch(cleanUrl,{cache:'no-store'});
-    if(!res.ok)throw Error(`HTTP ${res.status}`);
-    const data=await res.json();
-    const rawList=Array.isArray(data)?data:(Array.isArray(data.offers)?data.offers:[]);
-    const parsed=rawList.map(normalizeOffer).filter(Boolean);
-    if(!parsed.length)throw Error('Aucune offre valide trouvée dans le catalogue.');
-    activeOffers=parsed;
-    populatePromoSelect(activeOffers);
-    if(validityEl)validityEl.textContent=`Catalogue chargé (${parsed.length} offre(s)).`;
-  }catch(e){
-    activeOffers=[...PROMOS_MODELES];
-    populatePromoSelect(activeOffers);
-    if(validityEl)validityEl.textContent=`Catalogue distant indisponible (${e.message}) — offres modèles locales actives.`;
-  }
-}
-
-function initPromoPicker(){
-  const select=$('promoSelect');
-  const validityEl=$('promoValidity');
-  const loadBtn=$('loadCatalogBtn');
-  const urlInput=$('catalogUrl');
-  if(!select)return;
-  populatePromoSelect(activeOffers);
-  select.onchange=()=>{
-    const chosen=activeOffers.find(p=>p.id===select.value);
-    if(!chosen){
-      $('groupImageUrl').value='./images/lessive.webp';
-      $('groupUnitBasePrice').value='';
-      $('groupPromoLabel').value='';
-      validityEl.textContent='';
-      return;
-    }
-    $('product').value=`${chosen.produit} (${chosen.typePromo})`;
-    $('city').value=chosen.ville;
-    $('shop').value=chosen.enseigne;
-    $('quantity').value=chosen.nbProduits;
-    $('total').value=chosen.prixLot.toFixed(2);
-    $('mine').value=1;
-    $('groupImageUrl').value=chosen.imageUrl;
-    $('groupUnitBasePrice').value=String(chosen.prixUnitaireBase);
-    $('groupPromoLabel').value=chosen.typePromo;
-    validityEl.textContent=chosen.validite
-      ? `Validité indicative : ${chosen.validite} · ${chosen.nbProduits} produits`
-      : `${chosen.nbProduits} produits`;
-  };
-  if(loadBtn&&urlInput){
-    loadBtn.onclick=()=>loadCatalogFromUrl(urlInput.value);
-    loadCatalogFromUrl(urlInput.value||DEFAULT_CATALOG_URL);
-  }
-}
-initPromoPicker();
-
-try{
-  if(!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith('REMPLACER')){
-    throw Error('Configuration Firebase absente.');
-  }
-  const app=initializeApp(firebaseConfig);
-  auth=getAuth(app);
-  db=getFirestore(app);
-  auth.languageCode='fr';
-  onAuthStateChanged(auth,u=>{
-    user=u;
-    $('account').textContent=u?(u.displayName||u.email||'Compte connecté'):'Visiteur';
-    $('login').classList.toggle('hidden',!!u);
-    $('logout').classList.toggle('hidden',!u);
-    if(stop){stop();stop=null}
-    latestDocs=[];
-    if(u)subscribe();
-    else{
-      msg('Connectez-vous pour consulter les groupes.');
-      renderAll();
-    }
-  },e=>msg(err(e)));
-}catch(e){msg(err(e))}
-
-$('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){msg(err(e))}};
-$('logout').onclick=async()=>{try{await signOut(auth)}catch(e){msg(err(e))}};
-
-$('homeCitySelect').onchange=()=>{homeCity=$('homeCitySelect').value;renderHome();};
-$('searchInput').oninput=renderCatalogResults;
-$('filterCity').onchange=renderCatalogResults;
-$('filterStatus').onchange=renderAll;
-$('groupsCityFilter').onchange=renderAll;
-$('sortBy').onchange=renderAll;
-
-$('create').onclick=async()=>{
-  if(!user)return msg('Connectez-vous d’abord.');
-  const product=$('product').value.trim();
-  const city=$('city').value.trim();
-  const shop=$('shop').value.trim();
-  const mode=$('mode').value;
-  const quantity=num('quantity');
-  const total=num('total');
-  const mine=num('mine');
-  const imageUrl=$('groupImageUrl').value||'./images/lessive.webp';
-  const unitBasePrice=Number($('groupUnitBasePrice').value)||0;
-  const promoLabel=$('groupPromoLabel').value||'';
-  if(!product||!city||!shop||!Number.isInteger(quantity)||quantity<2||quantity>20||!Number.isInteger(mine)||mine<1||mine>=quantity||!Number.isFinite(total)||total<=0||total>10000){
-    return msg('Vérifiez les champs. Le créateur doit laisser au moins un produit disponible.');
-  }
-  $('create').disabled=true;
-  try{
-    await addDoc(collection(db,'v10_groups'),{
-      product,city,shop,mode,quantity,total,imageUrl,unitBasePrice,promoLabel,
-      ownerId:user.uid,
-      reservations:{[user.uid]:mine},
-      reserved:mine,
-      status:'open',
-      createdAt:serverTimestamp()
-    });
-    msg('Groupe créé.');
-  }catch(e){msg(err(e))}
-  finally{$('create').disabled=false}
-};
-
-function renderHome(){
-  const featured=$('homeFeatured');
-  if(featured){
-    featured.replaceChildren();
-    const list=activeOffers.filter(o=>homeCity==='all'||o.ville===homeCity);
-    const first=list[0]||activeOffers[0];
-    if(first){
-      const card=document.createElement('div');
-      card.className='featured-card';
-      card.innerHTML=`
-        <img src="${first.imageUrl}" alt="${first.produit}" onerror="this.src='./images/lessive.webp'">
-        <div>
-          <div style="font-size:17px;font-weight:800">${first.produit}</div>
-          <div class="badge-promo">${first.typePromo}</div>
-          <div class="muted" style="margin-top:6px">${first.enseigne} · ${first.ville}</div>
-        </div>`;
-      card.onclick=()=>{goTab('search');};
-      featured.append(card);
-    }
-  }
-  const preview=$('homeGroupsPreview');
-  if(preview){
-    preview.replaceChildren();
-    const openDocs=latestDocs.filter(d=>{
-      const g=d.data();
-      return (homeCity==='all'||g.city===homeCity) && g.status!=='confirmed';
-    }).slice(0,3);
-    if(!openDocs.length){
-      preview.innerHTML='<p class="muted">Aucun groupe disponible pour cette ville.</p>';
-      return;
-    }
-    openDocs.forEach(d=>preview.append(buildGroupCard(d,false)));
-  }
-}
+window.openOffer=openOffer;
 
 function renderCatalogResults(){
   const root=$('catalogResults');
   if(!root)return;
   root.replaceChildren();
   const q=($('searchInput').value||'').trim().toLowerCase();
-  const city=$('filterCity').value;
-  const status=$('filterStatus').value;
 
-  const groups=latestDocs.filter(d=>{
-    const g=d.data();
-    if(city!=='all'&&g.city!==city)return false;
-    if(status!=='all'&&g.status!==status)return false;
-    if(q){
-      const hay=`${g.product||''} ${g.shop||''} ${g.city||''} ${g.promoLabel||''}`.toLowerCase();
-      if(!hay.includes(q))return false;
-    }
-    return true;
-  });
-
-  if(groups.length){
-    groups.forEach(d=>root.append(buildGroupCard(d,true)));
-    return;
-  }
-
-  const offers=activeOffers.filter(o=>{
-    if(city!=='all'&&o.ville!==city)return false;
-    if(q){
-      const hay=`${o.produit} ${o.enseigne} ${o.ville} ${o.typePromo}`.toLowerCase();
-      if(!hay.includes(q))return false;
-    }
-    return true;
-  });
-
-  if(!offers.length){
-    root.innerHTML='<p class="muted">Aucun résultat.</p>';
-    return;
-  }
-
-  offers.forEach(o=>{
-    const card=document.createElement('article');
+  activeOffers.filter(o=>!q || `${o.produit} ${o.enseigne} ${o.typePromo}`.toLowerCase().includes(q))
+  .forEach(o=>{
+    const card=document.createElement('div');
     card.className='offer-card';
     card.innerHTML=`
-      <div class="offer-row">
-        <img class="offer-img" src="${o.imageUrl}" alt="${o.produit}" onerror="this.src='./images/lessive.webp'">
-        <div class="offer-meta">
-          <h3>${o.produit}</h3>
-          <div class="shop-line">🏪 ${o.enseigne}</div>
-          <div class="badge-promo">${o.typePromo}</div>
-          <div class="shop-line" style="margin-top:6px">📍 ${o.ville} · ${money(o.prixLot)} les ${o.nbProduits}</div>
+      <svg class="card-bottle"><use href="${o.bottle}"/></svg>
+      <div class="card-info">
+        <div class="shop-name">${o.enseigne}</div>
+        <span class="badge-orange">${o.typePromo}</span>
+        <div class="dist-line">
+          <svg width="15" height="15" style="color:#374151"><use href="#ico-pin"/></svg>
+          ${o.dist}
         </div>
-      </div>
-      <button class="btn btn-primary">Créer un groupe avec cette offre</button>`;
-    card.querySelector('button').onclick=()=>{
-      const sel=$('promoSelect');
-      if(sel){sel.value=o.id;sel.onchange();}
-      goTab('account');
-      openCreateForm();
-    };
+      </div>`;
+    card.onclick=()=>openOffer(o.id);
     root.append(card);
   });
 }
 
-function buildGroupCard(docSnap, openDetailOnClick=true){
-  const item=docSnap;
-  const g=item.data();
-  const left=g.quantity-g.reserved;
-  const mine=g.reservations?.[user?.uid]||0;
-  const participantsCount=Object.keys(g.reservations||{}).length;
-
-  const card=document.createElement('article');
-  card.className='group-card';
-  card.innerHTML=`
-    <div class="offer-row">
-      <img class="offer-img" src="${g.imageUrl||'./images/lessive.webp'}" onerror="this.src='./images/lessive.webp'" alt="">
-      <div class="offer-meta">
-        <h3>${g.product||'Produit'}</h3>
-        <div class="shop-line">🏪 ${g.shop||''} · 📍 ${g.city||''}</div>
-        <div class="badge-promo">${g.promoLabel||g.mode||'Groupe'}</div>
-        <div class="shop-line" style="margin-top:6px">${g.reserved}/${g.quantity} réservés · ${participantsCount} participant(s)</div>
-      </div>
-    </div>
-    <div class="status-text">${g.status==='confirmed'?'Organisation confirmée':g.status==='full'?'Complet · attente du créateur':'Ouvert'}</div>
-    ${mine?`<div class="pill-save">Votre réservation : ${mine} produit(s)</div>`:''}
-  `;
-  if(openDetailOnClick){
-    card.onclick=()=>openGroupDetail(item.id);
-  }
-  return card;
-}
-
-function openGroupDetail(groupId){
-  currentGroupId=groupId;
-  lastGroupTab='groups';
-  goTab('detail');
-  renderGroupDetail();
-}
-window.openGroupDetail=openGroupDetail;
-
-function renderGroupDetail(){
+function renderDetail(){
   const root=$('detailContent');
   if(!root)return;
-  const item=latestDocs.find(d=>d.id===currentGroupId);
-  if(!item){
-    root.innerHTML='<p class="muted">Groupe introuvable ou supprimé.</p>';
-    return;
-  }
-  const g=item.data();
-  const left=g.quantity-g.reserved;
-  const mine=g.reservations?.[user?.uid]||0;
-  const owner=g.ownerId===user?.uid;
-  const unitPrice=g.total/g.quantity;
-  const baseUnit=Number(g.unitBasePrice||0);
-  const savingPerUnit=baseUnit>unitPrice?baseUnit-unitPrice:0;
 
+  let g=null;
+  if(selectedGroupId){
+    const d=latestDocs.find(x=>x.id===selectedGroupId);
+    if(d)g=d.data();
+  } else if(selectedOffer){
+    g={
+      product:selectedOffer.produit,
+      shop:selectedOffer.enseigne,
+      city:selectedOffer.ville,
+      promoLabel:selectedOffer.typePromo,
+      quantity:selectedOffer.quantity,
+      reserved:selectedOffer.reserved,
+      total:selectedOffer.total,
+      unitBasePrice:selectedOffer.unitBasePrice,
+      bottle:selectedOffer.bottle,
+      ownerId:null,
+      reservations:{}
+    };
+  }
+
+  if(!g){ root.innerHTML=''; return; }
+
+  const mine=g.reservations?.[user?.uid]||0;
+  const unit=g.total/g.quantity;
+  const saved=Math.max(0,(g.unitBasePrice||unit*1.5)-unit);
+
+  // ÉCRAN 4 : VOTRE PART (si déjà inscrit)
+  if(mine || selectedGroupId && g.reservations && Object.keys(g.reservations).length>=g.quantity){
+    const isJoined = mine > 0;
+    if(isJoined){
+      root.innerHTML=`
+        <h2 class="section-title">Votre part</h2>
+        <div class="detail-hero detail-center">
+          <div class="bottles-row">
+            ${Array.from({length:g.quantity}).map(()=>`<svg class="small-bottle"><use href="${selectedOffer?.bottle||'#bottle-blue'}"/></svg>`).join('')}
+          </div>
+          <div class="detail-big">${g.quantity} produits pour</div>
+          <div class="detail-price">${g.total.toFixed(2).replace('.',',')} €</div>
+        </div>
+
+        <div class="pill-beige">
+          <span class="left">
+            <svg width="18" height="18" style="color:#131F1A"><use href="#ico-tag"/></svg>
+            1 produit :
+          </span>
+          <strong>${unit.toFixed(2).replace('.',',')} €</strong>
+        </div>
+
+        <div class="pill-save">
+          <svg width="22" height="22" style="color:#0C5332"><use href="#ico-piggy"/></svg>
+          Vous économisez ${saved.toFixed(2).replace('.',',')} €
+        </div>
+
+        <button class="btn btn-green" id="confirmBtn">
+          <svg width="20" height="20" style="color:#fff"><use href="#ico-group"/></svg>
+          ${g.mode||'Acheter ensemble'}
+        </button>
+
+        <button class="btn btn-outline" id="leaveBtn">
+          <svg width="20" height="20" style="color:#0F172A"><use href="#ico-box"/></svg>
+          Récupérer ma part
+        </button>
+
+        <div class="note-line">
+          <svg width="18" height="18" style="color:#374151"><use href="#ico-info"/></svg>
+          Règlement entre participants
+        </div>
+        <div id="detailMsg" style="text-align:center;color:var(--muted);font-size:13px;margin-top:8px"></div>`;
+
+      const leaveBtn=root.querySelector('#leaveBtn');
+      leaveBtn.onclick=async()=>{
+        if(!user || !selectedGroupId) { goTab('search'); return; }
+        await runTransaction(db, async tx=>{
+          const ref=doc(db,'v10_groups',selectedGroupId);
+          const snap=await tx.get(ref);
+          if(!snap.exists()) return;
+          const x=snap.data();
+          const cur=x.reservations?.[user.uid]||0;
+          const nr={...x.reservations}; delete nr[user.uid];
+          tx.update(ref,{reservations:nr,reserved:Math.max(0,x.reserved-cur),status:'open'});
+        });
+        root.querySelector('#detailMsg').textContent='Vous avez récupéré/quitté votre part.';
+      };
+      return;
+    }
+  }
+
+  // ÉCRAN 3 : GROUPE D'ACHAT
+  const left=Math.max(0,g.quantity-g.reserved);
   let baskets='';
   for(let i=0;i<g.quantity;i++){
-    baskets+=`<span class="${i<g.reserved?'basket-on':'basket-off'}">🧺</span>`;
+    baskets+=`<svg class="basket-icon"><use href="${i<g.reserved?'#basket-green':'#basket-grey'}"/></svg>`;
   }
 
   root.innerHTML=`
-    <h2 class="section-title">${mine?'Votre part':'Groupe d’achat'}</h2>
-    <div class="detail-hero">
-      <img src="${g.imageUrl||'./images/lessive.webp'}" onerror="this.src='./images/lessive.webp'" alt="">
-      <div class="detail-title">${g.product||'Produit'}</div>
-      <div class="badge-promo">${g.promoLabel||g.mode||'Promo'}</div>
-      <p class="muted">${g.shop||''} · ${g.city||''}</p>
+    <h2 class="section-title">Groupe d'achat</h2>
+    <div class="detail-hero flex">
+      <svg class="detail-bottle"><use href="${selectedOffer?.bottle||'#bottle-blue'}"/></svg>
+      <div>
+        <div class="detail-big">${g.product} ·</div>
+        <div class="badge-wrap" style="margin-top:6px">
+          <svg class="sparks"><use href="#sparks"/></svg>
+          <span class="badge-orange lg">${g.promoLabel||'2 + 1 offert'}</span>
+        </div>
+      </div>
     </div>
 
-    ${mine?`
-      <div class="detail-hero" style="padding:14px">
-        <div style="font-weight:800">${g.quantity} produits pour ${money(g.total)}</div>
-        <div class="pill-info"><span>1 produit</span><strong>${money(unitPrice)}</strong></div>
-        ${savingPerUnit>0?`<div class="pill-save">Vous économisez ${money(savingPerUnit*mine)}</div>`:''}
-      </div>
-      <div class="pill-save">Votre réservation : ${mine} produit(s)</div>
-    `:`
-      <div class="status-text" style="text-align:center">${g.reserved} produits sur ${g.quantity} réservés</div>
-      <div class="basket-progress">${baskets}</div>
-      <div class="pill-save" style="text-align:center">${left} produit(s) disponible(s)</div>
-    `}
+    <div class="center-text">${g.reserved} produits sur ${g.quantity} réservés</div>
+    <div class="baskets-row">${baskets}</div>
 
-    <div class="status-text">Statut : ${g.status==='confirmed'?'Organisation confirmée':g.status==='full'?'Complet':'Ouvert'}</div>
-    <p class="muted">ⓘ Règlement entre participants.</p>
-    <div id="detailStatus" class="muted"></div>
-  `;
+    <div class="pill-available">
+      <svg width="22" height="22"><use href="#basket-green"/></svg>
+      ${left} produit${left>1?'s':''} disponible${left>1?'s':''}
+    </div>
 
-  const statusEl=root.querySelector('#detailStatus');
-  const say=s=>{if(statusEl)statusEl.textContent=s;};
+    <button class="btn btn-green" id="joinBtn">Rejoindre le groupe</button>
+    <div id="detailMsg" style="text-align:center;color:var(--muted);font-size:13px;margin-top:8px"></div>`;
 
-  if(!user){
-    const btn=document.createElement('button');
-    btn.className='btn btn-primary';
-    btn.textContent='Se connecter pour participer';
-    btn.onclick=()=>goTab('account');
-    root.append(btn);
-    return;
-  }
-
-  if(!mine && g.status==='open' && left>0){
-    const btn=document.createElement('button');
-    btn.className='btn btn-primary';
-    btn.textContent='Rejoindre le groupe';
-    btn.onclick=async()=>{
-      btn.disabled=true;
-      try{
-        await runTransaction(db,async tx=>{
-          const ref=doc(db,'v10_groups',item.id);
-          const snap=await tx.get(ref);
-          if(!snap.exists())throw Error('Groupe absent.');
-          const x=snap.data();
-          const reserved=x.reserved+1;
-          tx.update(ref,{
-            reservations:{...x.reservations,[user.uid]:1},
-            reserved,
-            status:reserved===x.quantity?'full':'open'
-          });
+  root.querySelector('#joinBtn').onclick=async()=>{
+    if(!user){ goTab('account'); return; }
+    if(!selectedGroupId){
+      // Crée le groupe dans Firestore à partir de l'offre
+      const ref=await addDoc(collection(db,'v10_groups'),{
+        product:g.product, city:g.city||'Créteil', shop:g.shop||'SuperMarché+',
+        mode:'Acheter ensemble', quantity:g.quantity, total:g.total,
+        unitBasePrice:g.unitBasePrice||6, promoLabel:g.promoLabel||'2 + 1 offert',
+        ownerId:user.uid, reservations:{[user.uid]:1}, reserved:1,
+        status:g.quantity===1?'full':'open', createdAt:serverTimestamp()
+      });
+      selectedGroupId=ref.id;
+      renderDetail();
+    } else {
+      await runTransaction(db,async tx=>{
+        const ref=doc(db,'v10_groups',selectedGroupId);
+        const snap=await tx.get(ref);
+        if(!snap.exists()) return;
+        const x=snap.data(), reserved=x.reserved+1;
+        tx.update(ref,{
+          reservations:{...x.reservations,[user.uid]:1},
+          reserved, status:reserved===x.quantity?'full':'open'
         });
-        say('Vous avez rejoint le groupe (1 produit).');
-      }catch(e){say(err(e))}
-      finally{btn.disabled=false}
-    };
-    root.append(btn);
-  }
-
-  if(mine){
-    const chat=document.createElement('a');
-    chat.className='btn btn-primary';
-    chat.style.display='block';
-    chat.style.textAlign='center';
-    chat.style.textDecoration='none';
-    chat.href=`v11-test.html#groupe=${encodeURIComponent(item.id)}`;
-    chat.textContent='💬 Discuter avec le groupe';
-    root.append(chat);
-
-    const out=document.createElement('button');
-    out.className='btn btn-outline';
-    out.textContent='Récupérer ma part / Quitter';
-    out.onclick=async()=>{
-      out.disabled=true;
-      try{
-        await runTransaction(db,async tx=>{
-          const ref=doc(db,'v10_groups',item.id);
-          const snap=await tx.get(ref);
-          if(!snap.exists())throw Error('Groupe absent.');
-          const x=snap.data();
-          const current=x.reservations?.[user.uid];
-          const nextRes={...x.reservations};
-          delete nextRes[user.uid];
-          tx.update(ref,{
-            reservations:nextRes,
-            reserved:x.reserved-current,
-            status:'open'
-          });
-        });
-        say('Vous avez quitté le groupe.');
-      }catch(e){say(err(e))}
-      finally{out.disabled=false}
-    };
-    if(!owner) root.append(out);
-  }
-
-  if(owner){
-    if(g.status==='full'){
-      const conf=document.createElement('button');
-      conf.className='btn btn-primary';
-      conf.textContent="Confirmer l'organisation";
-      conf.onclick=async()=>{
-        conf.disabled=true;
-        try{
-          await runTransaction(db,async tx=>{
-            const ref=doc(db,'v10_groups',item.id);
-            const snap=await tx.get(ref);
-            if(!snap.exists()||snap.data().ownerId!==user.uid||snap.data().status!=='full'){
-              throw Error('Confirmation impossible.');
-            }
-            tx.update(ref,{status:'confirmed'});
-          });
-          say('Organisation confirmée.');
-        }catch(e){say(err(e))}
-        finally{conf.disabled=false}
-      };
-      root.append(conf);
+      });
+      renderDetail();
     }
-    const del=document.createElement('button');
-    del.className='btn btn-danger';
-    del.textContent='Supprimer le groupe';
-    del.onclick=async()=>{
-      if(!confirm('Supprimer définitivement ce groupe ?'))return;
-      del.disabled=true;
-      try{
-        await deleteDoc(doc(db,'v10_groups',item.id));
-        goTab('groups');
-      }catch(e){say(err(e))}
-      finally{del.disabled=false}
-    };
-    root.append(del);
-  }
+  };
 }
 
-function tsMillis(g){
-  return g.createdAt&&typeof g.createdAt.toMillis==='function'?g.createdAt.toMillis():0;
-}
-
-function renderAll(){
-  populateCitySelects();
-  renderHome();
-  renderCatalogResults();
-
+function renderGroups(){
   const root=$('groupsList');
   if(!root)return;
   root.replaceChildren();
-  if(!user){
-    root.innerHTML='<p class="muted">Connectez-vous dans l’onglet Compte pour voir vos groupes.</p>';
-    $('groupsSummary').textContent='Non connecté.';
-    return;
-  }
-  const sortBy=$('sortBy').value;
-  const cityFilter=$('groupsCityFilter').value;
-  let items=latestDocs.filter(d=>{
+  $('groupsSummary').textContent=user?`${latestDocs.length} groupe(s)`:'Connectez-vous pour voir vos groupes.';
+  latestDocs.forEach(d=>{
     const g=d.data();
-    if(cityFilter!=='all'&&g.city!==cityFilter)return false;
-    return true;
-  });
-  items.sort((a,b)=>{
-    const ga=a.data(),gb=b.data();
-    if(sortBy==='oldest')return tsMillis(ga)-tsMillis(gb);
-    if(sortBy==='places')return (gb.quantity-gb.reserved)-(ga.quantity-ga.reserved);
-    return tsMillis(gb)-tsMillis(ga);
-  });
-  $('groupsSummary').textContent=`${items.length} groupe(s) synchronisé(s).`;
-  if(!items.length){
-    root.innerHTML='<p class="muted">Aucun groupe disponible.</p>';
-    return;
-  }
-  items.forEach(d=>{
-    const card=buildGroupCard(d,true);
+    const card=document.createElement('div');
+    card.className='offer-card';
+    card.innerHTML=`
+      <svg class="card-bottle"><use href="#bottle-blue"/></svg>
+      <div class="card-info">
+        <div class="shop-name">${g.shop||'SuperMarché+'}</div>
+        <span class="badge-orange">${g.promoLabel||'2 + 1 offert'}</span>
+        <div class="dist-line">
+          <svg width="15" height="15"><use href="#ico-pin"/></svg>
+          ${g.city||'Créteil'} · ${g.reserved}/${g.quantity}
+        </div>
+      </div>`;
+    card.onclick=()=>{
+      selectedGroupId=d.id; selectedOffer=null;
+      goTab('detail'); renderDetail();
+    };
     root.append(card);
   });
-
-  if($('view-detail').classList.contains('active')) renderGroupDetail();
 }
 
-function subscribe(){
-  stop=onSnapshot(
-    query(collection(db,'v10_groups'),limit(50)),
-    snapshot=>{
-      latestDocs=snapshot.docs;
-      renderAll();
-    },
-    e=>msg(err(e))
-  );
+// Catalogue Gist -> met à jour activeOffers si disponible
+async function loadCatalog(url){
+  try{
+    const res=await fetch(url,{cache:'no-store'});
+    const data=await res.json();
+    if(Array.isArray(data) && data.length){
+      activeOffers=data.map((o,i)=>({
+        id:o.id||`offre-${i}`,
+        produit:o.produit||'Lessive',
+        enseigne:o.enseigne||'SuperMarché+',
+        typePromo:o.typePromo||'2 + 1 offert',
+        dist:i===0?'0,8 km':'1,9 km',
+        ville:o.ville||'Créteil',
+        quantity:Number(o.nbProduits||3),
+        reserved:Math.max(1,Number(o.nbProduits||3)-1),
+        total:Number(o.prixLot||12),
+        unitBasePrice:Number(o.prixUnitaireBase||6),
+        bottle:i%2===0?'#bottle-blue':'#bottle-green'
+      }));
+      renderCatalogResults();
+    }
+  }catch(e){ console.warn('Catalogue non chargé',e); }
 }
+
+// Firebase
+try{
+  const app=initializeApp(firebaseConfig);
+  auth=getAuth(app); db=getFirestore(app);
+  onAuthStateChanged(auth,u=>{
+    user=u;
+    $('account').textContent=u?(u.displayName||u.email||'Compte connecté'):'Visiteur';
+    $('login').classList.toggle('hidden',!!u);
+    $('logout').classList.toggle('hidden',!u);
+    if(stop){stop();stop=null}
+    if(u){
+      stop=onSnapshot(query(collection(db,'v10_groups'),limit(50)),snap=>{
+        latestDocs=snap.docs; renderGroups(); renderDetail();
+      });
+    }
+  });
+}catch(e){ console.warn(e); }
+
+$('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){console.error(e)}};
+$('logout').onclick=()=>signOut(auth);
+$('loadCatalogBtn').onclick=()=>loadCatalog($('catalogUrl').value);
+
+renderCatalogResults();
+loadCatalog($('catalogUrl').value);
 </script>
 </body>
 </html>
