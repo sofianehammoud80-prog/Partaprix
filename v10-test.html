@@ -2,145 +2,361 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PartaPrix V10 · Groupes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>PartaPrix · Les promos se partagent</title>
 <style>
-:root{font-family:system-ui,Arial;color:#18362b;background:#f2f8f4}
+:root{
+  --bg:#FAF7F2;
+  --card:#FFFFFF;
+  --green:#14532D;
+  --green-dark:#0B3D20;
+  --green-soft:#E7F3EC;
+  --peach:#FDE8D7;
+  --peach-strong:#FBD5B5;
+  --orange:#F97316;
+  --text:#18241F;
+  --muted:#647067;
+  --border:#E5E0D8;
+  --danger:#B42318;
+}
 *{box-sizing:border-box}
-body{margin:0}
-header{background:#086b49;color:white;padding:20px}
-header>div,main{max-width:660px;margin:auto}
-main{padding:16px}
-.card{background:white;border:1px solid #d7e5dc;border-radius:16px;padding:18px;margin:14px 0}
-.notice{background:#fff0cf;padding:14px;border-radius:12px}
-.toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 14px}
-label{display:block;font-weight:700;margin:12px 0 5px}
-.toolbar label{margin:0 0 4px;font-size:14px}
-input,select,button{font:inherit}
-input,select{width:100%;padding:12px;border:1px solid #9cb9aa;border-radius:10px;background:white}
-button{border:0;background:#086b49;color:white;border-radius:10px;padding:12px;margin:8px 5px 0 0;cursor:pointer;font-weight:700}
-button:disabled{opacity:.5}
-.alt{background:#e2f0e8;color:#075d40}
-.danger{background:#b42318;color:white}
-.hidden{display:none}
-.muted{color:#56766a;font-size:14px}
-#status{font-weight:700;white-space:pre-wrap}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid orange}
-.offer-picker{margin-bottom:14px;padding:12px;border:1px solid #d7e2db;border-radius:10px;background:#f8fbf9}
-.offer-picker label{margin:0 0 6px}
-.catalog-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
-.catalog-row button{margin:0;white-space:nowrap}
-.share-box{margin:10px 0;padding:10px;border-radius:8px;background:#eef6f0}
-.product-head{display:flex;gap:12px;align-items:center;margin-bottom:8px}
-.product-img{width:76px;height:76px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;border:1px solid #e2e8f0;flex-shrink:0}
+body{
+  margin:0;
+  background:#EFEBE4;
+  color:var(--text);
+  font-family:system-ui,-apple-system,Arial,sans-serif;
+}
+.app{
+  max-width:430px;
+  min-height:100vh;
+  margin:0 auto;
+  background:var(--bg);
+  position:relative;
+  padding-bottom:86px;
+  box-shadow:0 0 24px rgba(0,0,0,.06);
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px 8px;
+}
+.brand-small{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:800;
+  font-size:18px;
+}
+.brand-logo{
+  width:32px;height:32px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.hero-home{
+  text-align:center;
+  padding:22px 16px 14px;
+}
+.hero-logo{font-size:44px;line-height:1;margin-bottom:6px}
+.hero-home h1{
+  margin:0;
+  font-size:32px;
+  letter-spacing:-0.5px;
+}
+.hero-home p{
+  margin:6px 0 0;
+  color:#334238;
+  font-size:15px;
+}
+.container{padding:0 16px 16px}
+.pill-select{
+  display:flex;align-items:center;gap:8px;
+  background:var(--green-soft);
+  border-radius:14px;
+  padding:10px 14px;
+  margin:10px 0 12px;
+}
+.pill-select select{
+  border:0;background:transparent;
+  font-weight:700;color:var(--green);
+  width:100%;outline:none;font-size:15px;
+}
+.search-bar{
+  display:flex;align-items:center;gap:10px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:12px 14px;
+  margin-bottom:16px;
+}
+.search-bar input{
+  border:0;outline:none;width:100%;font-size:15px;background:transparent;
+}
+.featured-card{
+  background:var(--peach);
+  border-radius:22px;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:18px;
+}
+.featured-card img{
+  width:96px;height:96px;object-fit:contain;border-radius:16px;background:#fff;padding:6px;flex-shrink:0;
+}
+.badge-promo{
+  display:inline-block;
+  background:var(--orange);
+  color:#fff;
+  font-weight:800;
+  font-size:13px;
+  padding:5px 10px;
+  border-radius:8px;
+  margin-top:6px;
+}
+.section-title{
+  font-size:20px;margin:8px 0 12px;
+}
+.offer-card, .group-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:12px;
+}
+.offer-row{
+  display:flex;gap:12px;align-items:center;
+}
+.offer-img{
+  width:68px;height:68px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--border);padding:4px;flex-shrink:0;
+}
+.offer-meta{flex:1;min-width:0}
+.offer-meta h3{margin:0 0 4px;font-size:16px}
+.shop-line{
+  font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;
+}
+.btn{
+  border:0;border-radius:14px;padding:13px 16px;font-weight:800;font-size:15px;cursor:pointer;
+}
+.btn-primary{
+  background:var(--green);color:#fff;width:100%;margin-top:8px;
+}
+.btn-outline{
+  background:#fff;color:var(--green);border:1.5px solid var(--green);width:100%;margin-top:8px;
+}
+.btn-alt{
+  background:var(--green-soft);color:var(--green);width:100%;margin-top:8px;
+}
+.btn-danger{
+  background:#FEE4E2;color:var(--danger);width:100%;margin-top:8px;
+}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.pill-info{
+  background:#F4F1EC;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0;display:flex;justify-content:space-between;
+}
+.pill-save{
+  background:var(--green-soft);color:var(--green);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;margin:8px 0;
+}
+.basket-progress{
+  display:flex;justify-content:center;gap:12px;font-size:28px;margin:12px 0 6px;
+}
+.basket-on{filter:none}
+.basket-off{opacity:.28;filter:grayscale(1)}
+.detail-hero{
+  background:var(--peach);
+  border-radius:22px;
+  padding:18px;
+  text-align:center;
+  margin-bottom:14px;
+}
+.detail-hero img{
+  width:112px;height:112px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;margin-bottom:8px;
+}
+.detail-title{font-size:20px;font-weight:800;margin:4px 0}
+.muted{color:var(--muted);font-size:13px}
+.status-text{font-weight:800;margin:8px 0}
+.grid-filters{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;
+}
+.grid-filters select, .grid-filters input{
+  width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);background:#fff;font:inherit;
+}
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;
+  background:#fff;
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:8px 4px 10px;
+  z-index:50;
+}
+.nav-btn{
+  border:0;background:transparent;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:12px;font-weight:700;color:#7A857E;cursor:pointer;
+}
+.nav-btn.active{color:var(--green)}
+.nav-icon{font-size:20px;line-height:1}
+.view{display:none}
+.view.active{display:block}
+.account-item{
+  background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;cursor:pointer;font-weight:700;
+}
+.form-field{margin-bottom:10px}
+.form-field label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.form-field input,.form-field select{
+  width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);background:#fff;font:inherit;
+}
+#status{font-size:14px;font-weight:700;margin:10px 0;white-space:pre-wrap;color:var(--green)}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>🛒 PartaPrix V10</h1>
-    <p>Groupes multi-utilisateurs</p>
-  </div>
-</header>
-<main>
-<p class="notice"><strong>Version V10 :</strong> les accès Firestore V10 sont actifs. Utilisez des données de test ou de démonstration.</p>
-<p><a href="./partaprix-v9-test.html">← Retour à V9</a></p>
+<div class="app">
 
-<section class="card">
-  <h2>Connexion</h2>
-  <p id="account">Chargement…</p>
-  <button id="login" class="hidden">Connexion Google</button>
-  <button id="logout" class="alt hidden">Déconnexion</button>
-  <p id="status" role="status" aria-live="polite"></p>
-</section>
-
-<div id="workspace" class="hidden">
-  <section class="card">
-    <h2>Créer un groupe</h2>
-
-    <div class="offer-picker">
-      <label for="catalogUrl">Lien du catalogue (JSON)</label>
-      <div class="catalog-row">
-        <input id="catalogUrl" type="url" placeholder="./catalogue-promos.json"
-          value="https://gist.githubusercontent.com/sofianehammoud80-prog/f1aa9c47745b412f3af8506d2da68f13/raw/19593a6f39da77d05a56898ba86e5169db8440a9/catalogue-promos.json">
-        <button type="button" id="loadCatalogBtn" class="alt">Charger</button>
-      </div>
-      <label for="promoSelect">Choisir une offre modèle (optionnel)</label>
-      <select id="promoSelect">
-        <option value="">-- Saisie manuelle --</option>
-      </select>
-      <small id="promoValidity" class="muted" style="display:block;margin-top:6px"></small>
+  <!-- ÉCRAN ACCUEIL -->
+  <section id="view-home" class="view active">
+    <div class="hero-home">
+      <div class="hero-logo">🧺</div>
+      <h1>PartaPrix</h1>
+      <p>Les promos se partagent</p>
     </div>
-
-    <input type="hidden" id="groupImageUrl" value="./images/lessive.webp">
-    <input type="hidden" id="groupUnitBasePrice" value="">
-    <input type="hidden" id="groupPromoLabel" value="">
-
-    <label for="product">Produit</label>
-    <input id="product" value="Lessive (démo)" maxlength="80">
-
-    <label for="city">Ville</label>
-    <input id="city" value="Paris" maxlength="80">
-
-    <label for="shop">Magasin</label>
-    <input id="shop" value="Magasin Démo A" maxlength="80">
-
-    <label for="mode">Organisation</label>
-    <select id="mode">
-      <option>Acheter ensemble</option>
-      <option>Acheter puis partager</option>
-    </select>
-
-    <label for="quantity">Nombre de produits</label>
-    <input id="quantity" type="number" min="2" max="20" value="3">
-
-    <label for="total">Prix du lot (€)</label>
-    <input id="total" type="number" min="0.01" max="10000" step="0.01" value="12">
-
-    <label for="mine">Ma réservation initiale</label>
-    <input id="mine" type="number" min="1" max="20" value="1">
-
-    <button id="create">Créer le groupe</button>
+    <div class="container">
+      <div class="pill-select">
+        <span>📍</span>
+        <select id="homeCitySelect" aria-label="Zone de recherche">
+          <option value="all">Toutes les villes</option>
+        </select>
+      </div>
+      <div class="search-bar" onclick="goTab('search')">
+        <span>🔍</span>
+        <input id="homeSearchProxy" placeholder="Quel produit cherchez-vous ?" readonly>
+      </div>
+      <div id="homeFeatured"></div>
+      <h2 class="section-title">Groupes en cours</h2>
+      <div id="homeGroupsPreview"></div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Groupes synchronisés</h2>
-    <p class="muted">Une réservation par compte et par groupe.</p>
-
-    <div class="toolbar">
-      <div>
-        <label for="filterStatus">Statut</label>
+  <!-- ÉCRAN RECHERCHE -->
+  <section id="view-search" class="view">
+    <div class="topbar">
+      <button class="btn alt" style="width:auto;padding:8px 12px" onclick="goTab('home')">←</button>
+      <div class="brand-small"><span class="brand-logo">🧺</span> PartaPrix</div>
+    </div>
+    <div class="container">
+      <h2 class="section-title">Recherche</h2>
+      <div class="search-bar">
+        <span>🔍</span>
+        <input id="searchInput" placeholder="Lessive, pâtes, magasin…">
+      </div>
+      <div class="grid-filters">
         <select id="filterStatus">
-          <option value="all">Tous</option>
+          <option value="all">Tous les statuts</option>
           <option value="open">Ouverts</option>
           <option value="full">Complets</option>
           <option value="confirmed">Confirmés</option>
         </select>
-      </div>
-      <div>
-        <label for="filterCity">Ville</label>
         <select id="filterCity">
-          <option value="all">Toutes</option>
+          <option value="all">Toutes les villes</option>
         </select>
       </div>
-      <div>
-        <label for="sortBy">Tri</label>
+      <div id="catalogResults"></div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN GROUPES -->
+  <section id="view-groups" class="view">
+    <div class="topbar">
+      <div class="brand-small"><span class="brand-logo">🧺</span> PartaPrix</div>
+    </div>
+    <div class="container">
+      <h2 class="section-title">Groupes synchronisés</h2>
+      <p class="muted" id="groupsSummary">Connectez-vous pour voir les groupes.</p>
+      <div class="grid-filters">
         <select id="sortBy">
           <option value="newest">Plus récents</option>
           <option value="oldest">Plus anciens</option>
-          <option value="places">Plus de places libres</option>
+          <option value="places">Plus de places</option>
+        </select>
+        <select id="groupsCityFilter">
+          <option value="all">Toutes les villes</option>
         </select>
       </div>
-      <div>
-        <label for="searchText">Recherche</label>
-        <input id="searchText" placeholder="Ville ou produit…" maxlength="80">
+      <button class="btn btn-outline" onclick="goTab('account'); openCreateForm()">+ Créer un groupe</button>
+      <div id="groupsList" style="margin-top:12px">Chargement…</div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN DÉTAIL GROUPE / VOTRE PART -->
+  <section id="view-detail" class="view">
+    <div class="topbar">
+      <button class="btn alt" style="width:auto;padding:8px 12px" onclick="goTab(lastGroupTab)">←</button>
+      <div class="brand-small"><span class="brand-logo">🧺</span> PartaPrix</div>
+    </div>
+    <div class="container" id="detailContent"></div>
+  </section>
+
+  <!-- ÉCRAN MON COMPTE -->
+  <section id="view-account" class="view">
+    <div class="topbar">
+      <div class="brand-small"><span class="brand-logo">🧺</span> PartaPrix</div>
+    </div>
+    <div class="container">
+      <h2 class="section-title">Mon compte</h2>
+      <p id="account">Chargement…</p>
+      <button id="login" class="btn btn-primary">Connexion Google</button>
+      <button id="logout" class="btn btn-alt hidden">Déconnexion</button>
+      <p id="status" role="status" aria-live="polite"></p>
+
+      <div class="account-item" onclick="openCreateForm()">
+        <span>🧺 Créer un groupe</span><span>›</span>
+      </div>
+      <div class="account-item" onclick="goTab('groups')">
+        <span>👥 Mes groupes</span><span>›</span>
+      </div>
+
+      <div id="createBox" class="group-card hidden" style="margin-top:12px">
+        <h3 style="margin-top:0">Créer un groupe</h3>
+        <div class="form-field">
+          <label for="catalogUrl">Lien du catalogue (JSON)</label>
+          <input id="catalogUrl" type="url" value="https://gist.githubusercontent.com/sofianehammoud80-prog/f1aa9c47745b412f3af8506d2da68f13/raw/19593a6f39da77d05a56898ba86e5169db8440a9/catalogue-promos.json">
+          <button type="button" id="loadCatalogBtn" class="btn btn-alt">Charger</button>
+          <small id="promoValidity" class="muted"></small>
+        </div>
+        <div class="form-field">
+          <label for="promoSelect">Choisir une offre modèle</label>
+          <select id="promoSelect">
+            <option value="">-- Saisie manuelle --</option>
+          </select>
+        </div>
+        <input type="hidden" id="groupImageUrl" value="./images/lessive.webp">
+        <input type="hidden" id="groupUnitBasePrice" value="">
+        <input type="hidden" id="groupPromoLabel" value="">
+        <div class="form-field"><label for="product">Produit</label><input id="product" value="Lessive (démo)"></div>
+        <div class="form-field"><label for="city">Ville</label><input id="city" value="Paris"></div>
+        <div class="form-field"><label for="shop">Magasin</label><input id="shop" value="Magasin Démo A"></div>
+        <div class="form-field">
+          <label for="mode">Organisation</label>
+          <select id="mode"><option>Acheter ensemble</option><option>Acheter puis partager</option></select>
+        </div>
+        <div class="form-field"><label for="quantity">Nombre de produits</label><input id="quantity" type="number" min="2" max="20" value="3"></div>
+        <div class="form-field"><label for="total">Prix du lot (€)</label><input id="total" type="number" min="0.01" step="0.01" value="12"></div>
+        <div class="form-field"><label for="mine">Ma réservation initiale</label><input id="mine" type="number" min="1" max="20" value="1"></div>
+        <button id="create" class="btn btn-primary">Créer le groupe</button>
       </div>
     </div>
-
-    <div id="groups">Chargement…</div>
   </section>
+
+  <!-- BARRE DE NAVIGATION BASSE -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="goTab('home')"><span class="nav-icon">🏠</span>Accueil</button>
+    <button class="nav-btn" data-tab="search" onclick="goTab('search')"><span class="nav-icon">🔍</span>Recherche</button>
+    <button class="nav-btn" data-tab="groups" onclick="goTab('groups')"><span class="nav-icon">👥</span>Groupes</button>
+    <button class="nav-btn" data-tab="account" onclick="goTab('account')"><span class="nav-icon">👤</span>Compte</button>
+  </nav>
 </div>
-</main>
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
@@ -150,7 +366,7 @@ import {firebaseConfig} from './firebase-config.js';
 
 const $=id=>document.getElementById(id);
 const money=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
-const msg=s=>$('status').textContent=s;
+const msg=s=>{const el=$('status'); if(el) el.textContent=s;};
 const err=e=>{
   console.error(e);
   return e.code==='permission-denied'
@@ -159,12 +375,35 @@ const err=e=>{
 };
 const num=id=>$(id).value.trim()===''?NaN:Number($(id).value);
 
+const DEFAULT_CATALOG_URL='https://gist.githubusercontent.com/sofianehammoud80-prog/f1aa9c47745b412f3af8506d2da68f13/raw/19593a6f39da77d05a56898ba86e5169db8440a9/catalogue-promos.json';
+
 const PROMOS_MODELES=[
   {id:'de-cecco-pates',produit:'De Cecco Pâtes',enseigne:'E.Leclerc',ville:'Paris',typePromo:'2+1 offert',nbProduits:3,prixUnitaireBase:1.59,prixLot:3.18,validite:"Jusqu'au 09/01/2027",imageUrl:'./images/pates.webp'},
   {id:'rita-gaufres-lot-2',produit:'Rita Gaufres fourrées (Lot de 2)',enseigne:'E.Leclerc',ville:'Paris',typePromo:'Lot de 2',nbProduits:2,prixUnitaireBase:1.40,prixLot:2.79,validite:"Jusqu'au 09/01/2027",imageUrl:'./images/gaufres.webp'}
 ];
 
 let activeOffers=[...PROMOS_MODELES];
+let auth,db,user=null,stop=null,latestDocs=[];
+let currentGroupId=null;
+let lastGroupTab='groups';
+let homeCity='all';
+
+function goTab(tab){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const target=$('view-'+tab)||$('view-home');
+  target.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  if(tab==='groups') lastGroupTab='groups';
+  if(tab==='home') lastGroupTab='home';
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.goTab=goTab;
+
+function openCreateForm(){
+  const box=$('createBox');
+  if(box){box.classList.remove('hidden');box.scrollIntoView({behavior:'smooth'});}
+}
+window.openCreateForm=openCreateForm;
 
 function normalizeOffer(item,index){
   if(!item||typeof item!=='object')return null;
@@ -186,23 +425,32 @@ function normalizeOffer(item,index){
   };
 }
 
-function populateCityFilter(offers){
-  const sel=$('filterCity');
-  if(!sel)return;
-  const current=sel.value;
-  const cities=[...new Set(offers.map(o=>o.ville).filter(Boolean))].sort();
-  sel.replaceChildren();
-  const all=document.createElement('option');
-  all.value='all';
-  all.textContent='Toutes';
-  sel.append(all);
-  cities.forEach(c=>{
-    const o=document.createElement('option');
-    o.value=c;
-    o.textContent=c;
-    sel.append(o);
-  });
-  if([...sel.options].some(o=>o.value===current))sel.value=current;
+function getAllCities(){
+  const set=new Set();
+  activeOffers.forEach(o=>{if(o.ville)set.add(o.ville)});
+  latestDocs.forEach(d=>{const g=d.data();if(g.city)set.add(g.city)});
+  return [...set].sort();
+}
+
+function populateCitySelects(){
+  const cities=getAllCities();
+  const fill=(sel,label)=>{
+    if(!sel)return;
+    const cur=sel.value||'all';
+    sel.replaceChildren();
+    const all=document.createElement('option');
+    all.value='all';all.textContent=label;
+    sel.append(all);
+    cities.forEach(c=>{
+      const o=document.createElement('option');
+      o.value=c;o.textContent=c;
+      sel.append(o);
+    });
+    if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+  };
+  fill($('homeCitySelect'),'Toutes les villes');
+  fill($('filterCity'),'Toutes les villes');
+  fill($('groupsCityFilter'),'Toutes les villes');
 }
 
 function populatePromoSelect(offers){
@@ -211,8 +459,7 @@ function populatePromoSelect(offers){
   if(!select)return;
   select.replaceChildren();
   const defaultOpt=document.createElement('option');
-  defaultOpt.value='';
-  defaultOpt.textContent='-- Saisie manuelle --';
+  defaultOpt.value='';defaultOpt.textContent='-- Saisie manuelle --';
   select.append(defaultOpt);
   offers.forEach(p=>{
     const opt=document.createElement('option');
@@ -220,8 +467,10 @@ function populatePromoSelect(offers){
     opt.textContent=`${p.produit} — ${p.typePromo} (${money(p.prixLot)}) · ${p.ville}`;
     select.append(opt);
   });
-  validityEl.textContent='';
-  populateCityFilter(offers);
+  if(validityEl)validityEl.textContent='';
+  populateCitySelects();
+  renderHome();
+  renderCatalogResults();
 }
 
 async function loadCatalogFromUrl(url){
@@ -280,12 +529,10 @@ function initPromoPicker(){
   };
   if(loadBtn&&urlInput){
     loadBtn.onclick=()=>loadCatalogFromUrl(urlInput.value);
-    loadCatalogFromUrl(urlInput.value);
+    loadCatalogFromUrl(urlInput.value||DEFAULT_CATALOG_URL);
   }
 }
 initPromoPicker();
-
-let auth,db,user=null,stop=null,latestDocs=[];
 
 try{
   if(!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith('REMPLACER')){
@@ -300,31 +547,28 @@ try{
     $('account').textContent=u?(u.displayName||u.email||'Compte connecté'):'Visiteur';
     $('login').classList.toggle('hidden',!!u);
     $('logout').classList.toggle('hidden',!u);
-    $('workspace').classList.toggle('hidden',!u);
     if(stop){stop();stop=null}
     latestDocs=[];
     if(u)subscribe();
-    else msg('Connectez-vous pour consulter les groupes.');
+    else{
+      msg('Connectez-vous pour consulter les groupes.');
+      renderAll();
+    }
   },e=>msg(err(e)));
 }catch(e){msg(err(e))}
 
-$('login').onclick=async()=>{
-  try{await signInWithPopup(auth,new GoogleAuthProvider())}
-  catch(e){msg(err(e))}
-};
+$('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){msg(err(e))}};
+$('logout').onclick=async()=>{try{await signOut(auth)}catch(e){msg(err(e))}};
 
-$('logout').onclick=async()=>{
-  try{await signOut(auth)}
-  catch(e){msg(err(e))}
-};
-
-$('filterStatus').onchange=renderGroups;
-$('filterCity').onchange=renderGroups;
-$('sortBy').onchange=renderGroups;
-$('searchText').oninput=renderGroups;
+$('homeCitySelect').onchange=()=>{homeCity=$('homeCitySelect').value;renderHome();};
+$('searchInput').oninput=renderCatalogResults;
+$('filterCity').onchange=renderCatalogResults;
+$('filterStatus').onchange=renderAll;
+$('groupsCityFilter').onchange=renderAll;
+$('sortBy').onchange=renderAll;
 
 $('create').onclick=async()=>{
-  if(!user)return;
+  if(!user)return msg('Connectez-vous d’abord.');
   const product=$('product').value.trim();
   const city=$('city').value.trim();
   const shop=$('shop').value.trim();
@@ -353,185 +597,269 @@ $('create').onclick=async()=>{
   finally{$('create').disabled=false}
 };
 
-function tsMillis(g){
-  return g.createdAt&&typeof g.createdAt.toMillis==='function'?g.createdAt.toMillis():0;
+function renderHome(){
+  const featured=$('homeFeatured');
+  if(featured){
+    featured.replaceChildren();
+    const list=activeOffers.filter(o=>homeCity==='all'||o.ville===homeCity);
+    const first=list[0]||activeOffers[0];
+    if(first){
+      const card=document.createElement('div');
+      card.className='featured-card';
+      card.innerHTML=`
+        <img src="${first.imageUrl}" alt="${first.produit}" onerror="this.src='./images/lessive.webp'">
+        <div>
+          <div style="font-size:17px;font-weight:800">${first.produit}</div>
+          <div class="badge-promo">${first.typePromo}</div>
+          <div class="muted" style="margin-top:6px">${first.enseigne} · ${first.ville}</div>
+        </div>`;
+      card.onclick=()=>{goTab('search');};
+      featured.append(card);
+    }
+  }
+  const preview=$('homeGroupsPreview');
+  if(preview){
+    preview.replaceChildren();
+    const openDocs=latestDocs.filter(d=>{
+      const g=d.data();
+      return (homeCity==='all'||g.city===homeCity) && g.status!=='confirmed';
+    }).slice(0,3);
+    if(!openDocs.length){
+      preview.innerHTML='<p class="muted">Aucun groupe disponible pour cette ville.</p>';
+      return;
+    }
+    openDocs.forEach(d=>preview.append(buildGroupCard(d,false)));
+  }
 }
 
-function renderGroups(){
-  const root=$('groups');
+function renderCatalogResults(){
+  const root=$('catalogResults');
+  if(!root)return;
   root.replaceChildren();
-  if(!user)return;
-  const statusFilter=$('filterStatus').value;
-  const cityFilter=$('filterCity').value;
-  const sortBy=$('sortBy').value;
-  const search=$('searchText').value.trim().toLowerCase();
+  const q=($('searchInput').value||'').trim().toLowerCase();
+  const city=$('filterCity').value;
+  const status=$('filterStatus').value;
 
-  let items=latestDocs.filter(d=>{
+  const groups=latestDocs.filter(d=>{
     const g=d.data();
-    if(statusFilter!=='all'&&g.status!==statusFilter)return false;
-    if(cityFilter!=='all'&&g.city!==cityFilter)return false;
-    if(search){
-      const hay=`${g.product||''} ${g.city||''} ${g.shop||''}`.toLowerCase();
-      if(!hay.includes(search))return false;
+    if(city!=='all'&&g.city!==city)return false;
+    if(status!=='all'&&g.status!==status)return false;
+    if(q){
+      const hay=`${g.product||''} ${g.shop||''} ${g.city||''} ${g.promoLabel||''}`.toLowerCase();
+      if(!hay.includes(q))return false;
     }
     return true;
   });
 
-  items.sort((a,b)=>{
-    const ga=a.data(),gb=b.data();
-    if(sortBy==='oldest')return tsMillis(ga)-tsMillis(gb);
-    if(sortBy==='places')return (gb.quantity-gb.reserved)-(ga.quantity-ga.reserved);
-    return tsMillis(gb)-tsMillis(ga);
-  });
-
-  if(!items.length){
-    root.textContent=latestDocs.length
-      ? 'Aucun groupe ne correspond aux filtres.'
-      : 'Aucun groupe disponible.';
+  if(groups.length){
+    groups.forEach(d=>root.append(buildGroupCard(d,true)));
     return;
   }
 
-  items.forEach(item=>{
-    const g=item.data();
-    const left=g.quantity-g.reserved;
-    const mine=g.reservations?.[user.uid]||0;
-    const owner=g.ownerId===user.uid;
-    const participantsCount=Object.keys(g.reservations||{}).length;
-    const unitPrice=g.total/g.quantity;
-    const baseUnit=Number(g.unitBasePrice||0);
-    const savingPerUnit=baseUnit>unitPrice?baseUnit-unitPrice:0;
+  const offers=activeOffers.filter(o=>{
+    if(city!=='all'&&o.ville!==city)return false;
+    if(q){
+      const hay=`${o.produit} ${o.enseigne} ${o.ville} ${o.typePromo}`.toLowerCase();
+      if(!hay.includes(q))return false;
+    }
+    return true;
+  });
 
+  if(!offers.length){
+    root.innerHTML='<p class="muted">Aucun résultat.</p>';
+    return;
+  }
+
+  offers.forEach(o=>{
     const card=document.createElement('article');
-    card.className='card';
-    const add=(tag,text)=>{
-      const el=document.createElement(tag);
-      el.textContent=text;
-      card.append(el);
-      return el;
+    card.className='offer-card';
+    card.innerHTML=`
+      <div class="offer-row">
+        <img class="offer-img" src="${o.imageUrl}" alt="${o.produit}" onerror="this.src='./images/lessive.webp'">
+        <div class="offer-meta">
+          <h3>${o.produit}</h3>
+          <div class="shop-line">🏪 ${o.enseigne}</div>
+          <div class="badge-promo">${o.typePromo}</div>
+          <div class="shop-line" style="margin-top:6px">📍 ${o.ville} · ${money(o.prixLot)} les ${o.nbProduits}</div>
+        </div>
+      </div>
+      <button class="btn btn-primary">Créer un groupe avec cette offre</button>`;
+    card.querySelector('button').onclick=()=>{
+      const sel=$('promoSelect');
+      if(sel){sel.value=o.id;sel.onchange();}
+      goTab('account');
+      openCreateForm();
     };
+    root.append(card);
+  });
+}
 
-    const head=document.createElement('div');
-    head.className='product-head';
-    const img=document.createElement('img');
-    img.className='product-img';
-    img.src=g.imageUrl||'./images/lessive.webp';
-    img.alt=g.product||'Produit';
-    img.loading='lazy';
-    img.onerror=()=>{img.onerror=null;img.src='./images/lessive.webp'};
-    const titleWrap=document.createElement('div');
-    const h3=document.createElement('h3');
-    h3.style.margin='0 0 4px';
-    h3.textContent=g.product||'Produit';
-    const sub=document.createElement('p');
-    sub.className='muted';
-    sub.style.margin='0';
-    sub.textContent=`${g.shop||''} · ${g.city||''} · ${g.mode||''}`;
-    titleWrap.append(h3,sub);
-    head.append(img,titleWrap);
-    card.append(head);
+function buildGroupCard(docSnap, openDetailOnClick=true){
+  const item=docSnap;
+  const g=item.data();
+  const left=g.quantity-g.reserved;
+  const mine=g.reservations?.[user?.uid]||0;
+  const participantsCount=Object.keys(g.reservations||{}).length;
 
-    const share=document.createElement('div');
-    share.className='share-box';
-    const pPart=document.createElement('div');
-    pPart.innerHTML=`<strong>1 part :</strong> ${money(unitPrice)}`;
-    share.append(pPart);
-    if(savingPerUnit>0){
-      const pSave=document.createElement('div');
-      pSave.style.color='#166534';
-      pSave.innerHTML=`<strong>Économie estimée :</strong> ${money(savingPerUnit)} / part`;
-      share.append(pSave);
-    }
-    const pNote=document.createElement('div');
-    pNote.className='muted';
-    pNote.style.marginTop='4px';
-    pNote.textContent='Règlement entre participants.';
-    share.append(pNote);
-    card.append(share);
+  const card=document.createElement('article');
+  card.className='group-card';
+  card.innerHTML=`
+    <div class="offer-row">
+      <img class="offer-img" src="${g.imageUrl||'./images/lessive.webp'}" onerror="this.src='./images/lessive.webp'" alt="">
+      <div class="offer-meta">
+        <h3>${g.product||'Produit'}</h3>
+        <div class="shop-line">🏪 ${g.shop||''} · 📍 ${g.city||''}</div>
+        <div class="badge-promo">${g.promoLabel||g.mode||'Groupe'}</div>
+        <div class="shop-line" style="margin-top:6px">${g.reserved}/${g.quantity} réservés · ${participantsCount} participant(s)</div>
+      </div>
+    </div>
+    <div class="status-text">${g.status==='confirmed'?'Organisation confirmée':g.status==='full'?'Complet · attente du créateur':'Ouvert'}</div>
+    ${mine?`<div class="pill-save">Votre réservation : ${mine} produit(s)</div>`:''}
+  `;
+  if(openDetailOnClick){
+    card.onclick=()=>openGroupDetail(item.id);
+  }
+  return card;
+}
 
-    add('p',`${g.reserved}/${g.quantity} réservés · ${left} disponibles`);
-    add('p',`${participantsCount} participant(s) inscrit(s)`);
-    add('strong',g.status==='confirmed'
-      ?'Organisation confirmée'
-      :g.status==='full'
-        ?'Complet · attente du créateur'
-        :'Ouvert');
+function openGroupDetail(groupId){
+  currentGroupId=groupId;
+  lastGroupTab='groups';
+  goTab('detail');
+  renderGroupDetail();
+}
+window.openGroupDetail=openGroupDetail;
 
-    if(mine){
-      add('p',`Votre réservation : ${mine} produit(s)`);
-      const chat=add('a','💬 Discuter avec le groupe');
-      chat.href=`v11-test.html#groupe=${encodeURIComponent(item.id)}`;
-      chat.style.cssText='display:block;width:fit-content;margin:8px 0;padding:10px 14px;border-radius:8px;background:#086b49;color:#fff;font-weight:700;text-decoration:none';
-    }
+function renderGroupDetail(){
+  const root=$('detailContent');
+  if(!root)return;
+  const item=latestDocs.find(d=>d.id===currentGroupId);
+  if(!item){
+    root.innerHTML='<p class="muted">Groupe introuvable ou supprimé.</p>';
+    return;
+  }
+  const g=item.data();
+  const left=g.quantity-g.reserved;
+  const mine=g.reservations?.[user?.uid]||0;
+  const owner=g.ownerId===user?.uid;
+  const unitPrice=g.total/g.quantity;
+  const baseUnit=Number(g.unitBasePrice||0);
+  const savingPerUnit=baseUnit>unitPrice?baseUnit-unitPrice:0;
 
-    if(!mine&&g.status==='open'&&left>0){
-      const label=add('label','Quantité souhaitée');
-      const input=document.createElement('input');
-      input.type='number';
-      input.min='1';
-      input.max=String(left);
-      input.value='1';
-      label.append(input);
-      const btn=add('button','Réserver');
-      btn.onclick=async()=>{
-        const amount=Number(input.value);
-        if(!Number.isInteger(amount)||amount<1||amount>left)return msg('Quantité incorrecte.');
-        btn.disabled=true;
-        try{
-          await runTransaction(db,async tx=>{
-            const ref=doc(db,'v10_groups',item.id);
-            const snap=await tx.get(ref);
-            if(!snap.exists())throw Error('Groupe absent.');
-            const x=snap.data();
-            const available=x.quantity-x.reserved;
-            if(x.status!=='open'||x.reservations?.[user.uid]||amount>available){
-              throw Error('Plus assez de produits ou déjà inscrit.');
-            }
-            const reserved=x.reserved+amount;
-            tx.update(ref,{
-              reservations:{...x.reservations,[user.uid]:amount},
-              reserved,
-              status:reserved===x.quantity?'full':'open'
-            });
+  let baskets='';
+  for(let i=0;i<g.quantity;i++){
+    baskets+=`<span class="${i<g.reserved?'basket-on':'basket-off'}">🧺</span>`;
+  }
+
+  root.innerHTML=`
+    <h2 class="section-title">${mine?'Votre part':'Groupe d’achat'}</h2>
+    <div class="detail-hero">
+      <img src="${g.imageUrl||'./images/lessive.webp'}" onerror="this.src='./images/lessive.webp'" alt="">
+      <div class="detail-title">${g.product||'Produit'}</div>
+      <div class="badge-promo">${g.promoLabel||g.mode||'Promo'}</div>
+      <p class="muted">${g.shop||''} · ${g.city||''}</p>
+    </div>
+
+    ${mine?`
+      <div class="detail-hero" style="padding:14px">
+        <div style="font-weight:800">${g.quantity} produits pour ${money(g.total)}</div>
+        <div class="pill-info"><span>1 produit</span><strong>${money(unitPrice)}</strong></div>
+        ${savingPerUnit>0?`<div class="pill-save">Vous économisez ${money(savingPerUnit*mine)}</div>`:''}
+      </div>
+      <div class="pill-save">Votre réservation : ${mine} produit(s)</div>
+    `:`
+      <div class="status-text" style="text-align:center">${g.reserved} produits sur ${g.quantity} réservés</div>
+      <div class="basket-progress">${baskets}</div>
+      <div class="pill-save" style="text-align:center">${left} produit(s) disponible(s)</div>
+    `}
+
+    <div class="status-text">Statut : ${g.status==='confirmed'?'Organisation confirmée':g.status==='full'?'Complet':'Ouvert'}</div>
+    <p class="muted">ⓘ Règlement entre participants.</p>
+    <div id="detailStatus" class="muted"></div>
+  `;
+
+  const statusEl=root.querySelector('#detailStatus');
+  const say=s=>{if(statusEl)statusEl.textContent=s;};
+
+  if(!user){
+    const btn=document.createElement('button');
+    btn.className='btn btn-primary';
+    btn.textContent='Se connecter pour participer';
+    btn.onclick=()=>goTab('account');
+    root.append(btn);
+    return;
+  }
+
+  if(!mine && g.status==='open' && left>0){
+    const btn=document.createElement('button');
+    btn.className='btn btn-primary';
+    btn.textContent='Rejoindre le groupe';
+    btn.onclick=async()=>{
+      btn.disabled=true;
+      try{
+        await runTransaction(db,async tx=>{
+          const ref=doc(db,'v10_groups',item.id);
+          const snap=await tx.get(ref);
+          if(!snap.exists())throw Error('Groupe absent.');
+          const x=snap.data();
+          const reserved=x.reserved+1;
+          tx.update(ref,{
+            reservations:{...x.reservations,[user.uid]:1},
+            reserved,
+            status:reserved===x.quantity?'full':'open'
           });
-          msg('Réservation confirmée.');
-        }catch(e){msg(err(e))}
-        finally{btn.disabled=false}
-      };
-    }
+        });
+        say('Vous avez rejoint le groupe (1 produit).');
+      }catch(e){say(err(e))}
+      finally{btn.disabled=false}
+    };
+    root.append(btn);
+  }
 
-    if(!owner&&mine&&['open','full'].includes(g.status)){
-      const btn=add('button','Quitter le groupe');
-      btn.className='alt';
-      btn.onclick=async()=>{
-        btn.disabled=true;
-        try{
-          await runTransaction(db,async tx=>{
-            const ref=doc(db,'v10_groups',item.id);
-            const snap=await tx.get(ref);
-            if(!snap.exists())throw Error('Groupe absent.');
-            const x=snap.data();
-            const current=x.reservations?.[user.uid];
-            if(!current||x.ownerId===user.uid||!['open','full'].includes(x.status)){
-              throw Error('Impossible de quitter ce groupe.');
-            }
-            const nextRes={...x.reservations};
-            delete nextRes[user.uid];
-            tx.update(ref,{
-              reservations:nextRes,
-              reserved:x.reserved-current,
-              status:'open'
-            });
+  if(mine){
+    const chat=document.createElement('a');
+    chat.className='btn btn-primary';
+    chat.style.display='block';
+    chat.style.textAlign='center';
+    chat.style.textDecoration='none';
+    chat.href=`v11-test.html#groupe=${encodeURIComponent(item.id)}`;
+    chat.textContent='💬 Discuter avec le groupe';
+    root.append(chat);
+
+    const out=document.createElement('button');
+    out.className='btn btn-outline';
+    out.textContent='Récupérer ma part / Quitter';
+    out.onclick=async()=>{
+      out.disabled=true;
+      try{
+        await runTransaction(db,async tx=>{
+          const ref=doc(db,'v10_groups',item.id);
+          const snap=await tx.get(ref);
+          if(!snap.exists())throw Error('Groupe absent.');
+          const x=snap.data();
+          const current=x.reservations?.[user.uid];
+          const nextRes={...x.reservations};
+          delete nextRes[user.uid];
+          tx.update(ref,{
+            reservations:nextRes,
+            reserved:x.reserved-current,
+            status:'open'
           });
-          msg('Vous avez quitté le groupe.');
-        }catch(e){msg(err(e))}
-        finally{btn.disabled=false}
-      };
-    }
+        });
+        say('Vous avez quitté le groupe.');
+      }catch(e){say(err(e))}
+      finally{out.disabled=false}
+    };
+    if(!owner) root.append(out);
+  }
 
-    if(owner&&g.status==='full'){
-      const btn=add('button',"Confirmer l'organisation");
-      btn.onclick=async()=>{
-        btn.disabled=true;
+  if(owner){
+    if(g.status==='full'){
+      const conf=document.createElement('button');
+      conf.className='btn btn-primary';
+      conf.textContent="Confirmer l'organisation";
+      conf.onclick=async()=>{
+        conf.disabled=true;
         try{
           await runTransaction(db,async tx=>{
             const ref=doc(db,'v10_groups',item.id);
@@ -541,28 +869,69 @@ function renderGroups(){
             }
             tx.update(ref,{status:'confirmed'});
           });
-          msg('Organisation confirmée.');
-        }catch(e){msg(err(e))}
-        finally{btn.disabled=false}
+          say('Organisation confirmée.');
+        }catch(e){say(err(e))}
+        finally{conf.disabled=false}
       };
+      root.append(conf);
     }
+    const del=document.createElement('button');
+    del.className='btn btn-danger';
+    del.textContent='Supprimer le groupe';
+    del.onclick=async()=>{
+      if(!confirm('Supprimer définitivement ce groupe ?'))return;
+      del.disabled=true;
+      try{
+        await deleteDoc(doc(db,'v10_groups',item.id));
+        goTab('groups');
+      }catch(e){say(err(e))}
+      finally{del.disabled=false}
+    };
+    root.append(del);
+  }
+}
 
-    if(owner){
-      const btn=add('button','Supprimer le groupe');
-      btn.className='danger';
-      btn.onclick=async()=>{
-        if(!confirm('Supprimer définitivement ce groupe ?'))return;
-        btn.disabled=true;
-        try{
-          await deleteDoc(doc(db,'v10_groups',item.id));
-          msg('Groupe supprimé.');
-        }catch(e){msg(err(e))}
-        finally{btn.disabled=false}
-      };
-    }
+function tsMillis(g){
+  return g.createdAt&&typeof g.createdAt.toMillis==='function'?g.createdAt.toMillis():0;
+}
 
+function renderAll(){
+  populateCitySelects();
+  renderHome();
+  renderCatalogResults();
+
+  const root=$('groupsList');
+  if(!root)return;
+  root.replaceChildren();
+  if(!user){
+    root.innerHTML='<p class="muted">Connectez-vous dans l’onglet Compte pour voir vos groupes.</p>';
+    $('groupsSummary').textContent='Non connecté.';
+    return;
+  }
+  const sortBy=$('sortBy').value;
+  const cityFilter=$('groupsCityFilter').value;
+  let items=latestDocs.filter(d=>{
+    const g=d.data();
+    if(cityFilter!=='all'&&g.city!==cityFilter)return false;
+    return true;
+  });
+  items.sort((a,b)=>{
+    const ga=a.data(),gb=b.data();
+    if(sortBy==='oldest')return tsMillis(ga)-tsMillis(gb);
+    if(sortBy==='places')return (gb.quantity-gb.reserved)-(ga.quantity-ga.reserved);
+    return tsMillis(gb)-tsMillis(ga);
+  });
+  $('groupsSummary').textContent=`${items.length} groupe(s) synchronisé(s).`;
+  if(!items.length){
+    root.innerHTML='<p class="muted">Aucun groupe disponible.</p>';
+    return;
+  }
+  items.forEach(d=>{
+    const card=buildGroupCard(d,true);
     root.append(card);
   });
+
+  if($('view-detail').classList.contains('active')) renderGroupDetail();
 }
 
 function subscribe(){
@@ -570,7 +939,7 @@ function subscribe(){
     query(collection(db,'v10_groups'),limit(50)),
     snapshot=>{
       latestDocs=snapshot.docs;
-      renderGroups();
+      renderAll();
     },
     e=>msg(err(e))
   );
