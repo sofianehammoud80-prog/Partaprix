@@ -18,6 +18,8 @@ function watchGroups(){stopGroups=onSnapshot(query(collection(db,'v10_groups'),l
  const old=$('group').value;const options=[new Option('Sélectionner un groupe','')];
  snapshot.forEach(s=>{const g=s.data();if(Number.isInteger(g.reservations?.[user.uid])&&g.reservations[user.uid]>0)options.push(new Option(`${g.product||'Produit'} · ${g.city||''} · ${g.status||''}`,s.id))});
  $('group').replaceChildren(...options);if(options.some(o=>o.value===old))$('group').value=old;else if(groupId)clearMessages();
+ const wanted=new URLSearchParams(location.hash.slice(1)).get('groupe');
+ if(!groupId&&wanted&&options.some(o=>o.value===wanted)){$('group').value=wanted;watchMessages(wanted);}
  status(options.length>1?'Choisissez un groupe pour lire sa discussion.':'Vous ne participez à aucun groupe V10.');
 },e=>status(explain(e)))}
 $('group').addEventListener('change',()=>{clearMessages();const id=$('group').value;if(id)watchMessages(id)});
