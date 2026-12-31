@@ -1,6 +1,11 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PartaPrix V10 · Groupes</title><style>:root{font-family:system-ui,Arial;color:#18362b;background:#f2f8f4}*{box-sizing:border-box}body{margin:0}header{background:#086b49;color:white;padding:20px}header>div,main{max-width:660px;margin:auto}main{padding:16px}.card{background:white;border:1px solid #d7e5dc;border-radius:16px;padding:18px;margin:14px 0}.notice{background:#fff0cf;padding:14px;border-radius:12px}.toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0 14px}label{display:block;font-weight:700;margin:12px 0 5px}.toolbar label{margin:0 0 4px;font-size:14px}input,select,button{font:inherit}input,select{width:100%;padding:12px;border:1px solid #9cb9aa;border-radius:10px;background:white}button{border:0;background:#086b49;color:white;border-radius:10px;padding:12px;margin:8px 5px 0 0;cursor:pointer;font-weight:700}button:disabled{opacity:.5}.alt{background:#e2f0e8;color:#075d40}.danger{background:#b42318;color:white}.hidden{display:none}.muted{color:#56766a;font-size:14px}#status{font-weight:700;white-space:pre-wrap}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid orange}.offer-picker{margin-bottom:14px;padding:12px;border:1px solid #d7e2db;border-radius:10px;background:#f8fbf9}.offer-picker label{margin:0 0 6px}.share-box{margin:10px 0;padding:10px;border-radius:8px;background:#eef6f0}.product-head{display:flex;gap:12px;align-items:center;margin-bottom:8px}.product-img{width:76px;height:76px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;border:1px solid #e2e8f0;flex-shrink:0}</style></head><body><header><div><h1>🛒 PartaPrix V10</h1><p>Groupes multi-utilisateurs</p></div></header><main><p class="notice"><strong>Version V10 :</strong> les accès Firestore V10 sont actifs. Utilisez des données de test ou de démonstration.</p><p><a href="./partaprix-v9-test.html">← Retour à V9</a></p><section class="card"><h2>Connexion</h2><p id="account">Chargement…</p><button id="login" class="hidden">Connexion Google</button><button id="logout" class="alt hidden">Déconnexion</button><p id="status" role="status" aria-live="polite"></p></section><div id="workspace" class="hidden"><section class="card"><h2>Créer un groupe</h2>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PartaPrix V10 · Groupes</title><style>:root{font-family:system-ui,Arial;color:#18362b;background:#f2f8f4}*{box-sizing:border-box}body{margin:0}header{background:#086b49;color:white;padding:20px}header>div,main{max-width:660px;margin:auto}main{padding:16px}.card{background:white;border:1px solid #d7e5dc;border-radius:16px;padding:18px;margin:14px 0}.notice{background:#fff0cf;padding:14px;border-radius:12px}.toolbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0 14px}label{display:block;font-weight:700;margin:12px 0 5px}.toolbar label{margin:0 0 4px;font-size:14px}input,select,button{font:inherit}input,select{width:100%;padding:12px;border:1px solid #9cb9aa;border-radius:10px;background:white}button{border:0;background:#086b49;color:white;border-radius:10px;padding:12px;margin:8px 5px 0 0;cursor:pointer;font-weight:700}button:disabled{opacity:.5}.alt{background:#e2f0e8;color:#075d40}.danger{background:#b42318;color:white}.hidden{display:none}.muted{color:#56766a;font-size:14px}#status{font-weight:700;white-space:pre-wrap}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid orange}.offer-picker{margin-bottom:14px;padding:12px;border:1px solid #d7e2db;border-radius:10px;background:#f8fbf9}.offer-picker label{margin:0 0 6px}.catalog-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}.catalog-row button{margin:0;white-space:nowrap}.share-box{margin:10px 0;padding:10px;border-radius:8px;background:#eef6f0}.product-head{display:flex;gap:12px;align-items:center;margin-bottom:8px}.product-img{width:76px;height:76px;object-fit:contain;border-radius:8px;background:#fff;padding:4px;border:1px solid #e2e8f0;flex-shrink:0}</style></head><body><header><div><h1>🛒 PartaPrix V10</h1><p>Groupes multi-utilisateurs</p></div></header><main><p class="notice"><strong>Version V10 :</strong> les accès Firestore V10 sont actifs. Utilisez des données de test ou de démonstration.</p><p><a href="./partaprix-v9-test.html">← Retour à V9</a></p><section class="card"><h2>Connexion</h2><p id="account">Chargement…</p><button id="login" class="hidden">Connexion Google</button><button id="logout" class="alt hidden">Déconnexion</button><p id="status" role="status" aria-live="polite"></p></section><div id="workspace" class="hidden"><section class="card"><h2>Créer un groupe</h2>
 
 <div class="offer-picker">
+  <label for="catalogUrl">Lien du catalogue (JSON)</label>
+  <div class="catalog-row">
+    <input id="catalogUrl" type="url" placeholder="./catalogue-promos.json" value="./catalogue-promos.json">
+    <button type="button" id="loadCatalogBtn" class="alt">Charger</button>
+  </div>
   <label for="promoSelect">Choisir une offre modèle (optionnel)</label>
   <select id="promoSelect">
     <option value="">-- Saisie manuelle --</option>
@@ -26,17 +31,76 @@ const PROMOS_MODELES=[
   {id:'rita-gaufres-lot-2',produit:'Rita Gaufres fourrées (Lot de 2)',enseigne:'E.Leclerc',ville:'Créteil',typePromo:'Lot de 2',nbProduits:2,prixUnitaireBase:1.40,prixLot:2.79,validite:"Jusqu'au 09/01/2027",imageUrl:'./images/gaufres.webp'}
 ];
 
-function initPromoPicker(){
+let activeOffers=[...PROMOS_MODELES];
+
+function normalizeOffer(item,index){
+  if(!item||typeof item!=='object')return null;
+  const produit=String(item.produit||item.product||item.name||'').trim();
+  const nbProduits=Number(item.nbProduits||item.quantity||2);
+  const prixLot=Number(item.prixLot||item.total||0);
+  if(!produit||!Number.isFinite(nbProduits)||nbProduits<2||!Number.isFinite(prixLot)||prixLot<=0)return null;
+  return{
+    id:String(item.id||`offre-${index}-${produit.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`),
+    produit,
+    enseigne:String(item.enseigne||item.shop||'E.Leclerc').trim(),
+    ville:String(item.ville||item.city||'Levallois').trim(),
+    typePromo:String(item.typePromo||item.promoLabel||'Promo').trim(),
+    nbProduits,
+    prixUnitaireBase:Number(item.prixUnitaireBase||item.unitBasePrice||0)||0,
+    prixLot,
+    validite:String(item.validite||item.validity||'').trim(),
+    imageUrl:String(item.imageUrl||item.image||'./images/lessive.webp').trim()||'./images/lessive.webp'
+  };
+}
+
+function populatePromoSelect(offers){
   const select=$('promoSelect'),validityEl=$('promoValidity');
   if(!select)return;
-  PROMOS_MODELES.forEach(p=>{
+  select.replaceChildren();
+  const defaultOpt=document.createElement('option');
+  defaultOpt.value='';
+  defaultOpt.textContent='-- Saisie manuelle --';
+  select.append(defaultOpt);
+  offers.forEach(p=>{
     const opt=document.createElement('option');
     opt.value=p.id;
     opt.textContent=`${p.produit} — ${p.typePromo} (${money(p.prixLot)})`;
     select.append(opt);
   });
+  validityEl.textContent='';
+}
+
+async function loadCatalogFromUrl(url){
+  const validityEl=$('promoValidity');
+  const cleanUrl=(url||'').trim();
+  if(!cleanUrl){
+    activeOffers=[...PROMOS_MODELES];
+    populatePromoSelect(activeOffers);
+    return;
+  }
+  try{
+    const res=await fetch(cleanUrl,{cache:'no-store'});
+    if(!res.ok)throw Error(`HTTP ${res.status}`);
+    const data=await res.json();
+    const rawList=Array.isArray(data)?data:(Array.isArray(data.offers)?data.offers:[]);
+    const parsed=rawList.map(normalizeOffer).filter(Boolean);
+    if(!parsed.length)throw Error('Aucune offre valide trouvée dans le catalogue.');
+    activeOffers=parsed;
+    populatePromoSelect(activeOffers);
+    if(validityEl)validityEl.textContent=`Catalogue chargé (${parsed.length} offre(s)).`;
+  }catch(e){
+    activeOffers=[...PROMOS_MODELES];
+    populatePromoSelect(activeOffers);
+    if(validityEl)validityEl.textContent=`Catalogue distant indisponible (${e.message}) — offres modèles locales actives.`;
+  }
+}
+
+function initPromoPicker(){
+  const select=$('promoSelect'),validityEl=$('promoValidity'),loadBtn=$('loadCatalogBtn'),urlInput=$('catalogUrl');
+  if(!select)return;
+  populatePromoSelect(activeOffers);
   select.onchange=()=>{
-    const chosen=PROMOS_MODELES.find(p=>p.id===select.value);
+    const chosen=activeOffers.find(p=>p.id===select.value);
     if(!chosen){
       $('groupImageUrl').value='./images/lessive.webp';
       $('groupUnitBasePrice').value='';
@@ -53,8 +117,12 @@ function initPromoPicker(){
     $('groupImageUrl').value=chosen.imageUrl;
     $('groupUnitBasePrice').value=String(chosen.prixUnitaireBase);
     $('groupPromoLabel').value=chosen.typePromo;
-    validityEl.textContent=`Validité indicative : ${chosen.validite} · ${chosen.nbProduits} produits`;
+    validityEl.textContent=chosen.validite?`Validité indicative : ${chosen.validite} · ${chosen.nbProduits} produits`:`${chosen.nbProduits} produits`;
   };
+  if(loadBtn&&urlInput){
+    loadBtn.onclick=()=>loadCatalogFromUrl(urlInput.value);
+    loadCatalogFromUrl(urlInput.value);
+  }
 }
 initPromoPicker();
 
