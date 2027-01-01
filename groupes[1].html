@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PartaPrix · Groupe d'achat</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+main{padding:0 16px;max-width:420px!important;text-align:center}
+h1{text-align:left}
+.box{background:#e6f1e8;border-radius:14px;padding:14px;margin:12px 0;font-weight:700}
+.hero{background:#fde3cf;font-size:22px}
+.baskets svg{width:52px;height:46px;margin:0 8px;fill:#0b4a2e}
+.baskets svg.free{fill:#c9c7c2}
+button,a.btn{display:block;width:100%;margin:10px 0;padding:16px;border:0;font:inherit;font-weight:700;text-decoration:none;border-radius:12px;cursor:pointer}
+a.btn{background:#fff;color:#0b4a2e;border:2px solid #0b4a2e}
+</style>
+</head>
+<body>
+<header></header>
+<main>
+<h1 id="title">Groupe d'achat</h1>
+<p id="status">Chargement…</p>
+<div id="view"></div>
+<a class="btn" href="v10-test.html">Créer ou gérer mes groupes</a>
+</main>
+<script src="theme.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, query, limit, onSnapshot, doc, runTransaction } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const euro = n => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+let groups = [], promos = [], user, stops = [];
+
+function add(parent, tag, text = "", cls = "") {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  el.className = cls;
+  parent.append(el);
+  return el;
+}
+function render() {
+  const view = $("view"), id = location.hash.slice(1);
+  view.textContent = "";
+  const g = groups.find(x => x.id === id);
+  $("title").textContent = g?.reservations[user.uid] ? "Votre part" : "Groupe d'achat";
+  if (!g) {
+    for (const x of groups) {
+      const b = add(view, "button", `${x.product}, ${x.city} (${x.reserved}/${x.quantity})`, "box hero");
+      b.style.color = "#0b1b3a";
+      b.onclick = () => location.hash = x.id;
+    }
+    if (!groups.length) add(view, "p", "Aucun groupe pour le moment.");
+    return;
+  }
+  const mine = g.reservations[user.uid], unit = g.total / g.quantity, left = g.quantity - g.reserved;
+  add(view, "div", `${g.product} (${g.shop}, ${g.city})`, "box hero");
+  if (mine) {
+    add(view, "div", `${g.quantity} produits pour ${euro(g.total)}`, "box hero");
+    add(view, "div", `1 produit : ${euro(unit)}`, "box");
+    const p = promos.find(x => x.product.slice(0, 80) === g.product && x.shop === g.shop);
+    if (p && p.price > unit) add(view, "div", `Vous économisez ${euro((p.price - unit) * mine)}`, "box");
+    add(view, "p", `Votre réservation : ${mine}. ${g.mode}. Règlement entre participants.`);
+  }
+  add(view, "p", `${g.reserved} produits sur ${g.quantity} réservés`);
+  const row = add(view, "div", "", "baskets");
+  for (let i = 0; i < g.quantity; i++)
+    row.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 24 22" class="${i < g.reserved ? "" : "free"}"><path d="M1 8h22l-3 13H4zM6 8l5-7h2l5 7h-3l-3-4-3 4z"/></svg>`);
+  add(view, "div", left ? `${left} produit(s) disponible(s)` : "Groupe complet", "box");
+  if (mine) {
+    const a = add(view, "a", "Discuter avec le groupe", "btn");
+    a.href = "v11-test.html#groupe=" + encodeURIComponent(g.id);
+  } else if (g.status === "open" && left > 0) {
+    const b = add(view, "button", "Rejoindre le groupe");
+    b.onclick = async () => {
+      b.disabled = true;
+      try {
+        await runTransaction(db, async tx => {
+          const ref = doc(db, "v10_groups", g.id), x = (await tx.get(ref)).data();
+          if (!x || x.status !== "open" || x.reservations[user.uid] || x.reserved >= x.quantity) throw Error("indisponible");
+          const reserved = x.reserved + 1;
+          tx.update(ref, { reservations: { ...x.reservations, [user.uid]: 1 }, reserved, status: reserved === x.quantity ? "full" : "open" });
+        });
+      } catch (e) { $("status").textContent = "Échec : " + (e.code || e.message); b.disabled = false; }
+    };
+  }
+}
+addEventListener("hashchange", render);
+onAuthStateChanged(auth, u => {
+  user = u;
+  stops.forEach(stop => stop());
+  stops = [];
+  $("view").textContent = "";
+  $("status").textContent = u ? "" : "Connectez-vous depuis l'accueil.";
+  if (!u) return;
+  const watch = (name, set) => onSnapshot(query(collection(db, name), limit(50)),
+    snap => { set(snap.docs.map(d => ({ id: d.id, ...d.data() }))); render(); },
+    e => $("status").textContent = "Échec : " + e.code);
+  stops = [watch("v10_groups", v => groups = v), watch("v12_promotions", v => promos = v)];
+});
+</script>
+</body>
+</html>
