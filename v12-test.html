@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PartaPrix V12 - Promotions</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f2f8f4;color:#18362b;margin:0}
+header{background:#086b49;color:white;padding:22px;text-align:center}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:white;padding:20px;border-radius:15px;margin:15px 0;border:1px solid #d7e5dc}
+label{display:block;font-weight:bold;margin-top:15px}
+input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #aaa;border-radius:8px;font-size:16px}
+button{background:#086b49;color:white;border:0;padding:13px;border-radius:9px;font-size:16px;font-weight:bold;margin-top:18px;cursor:pointer}
+.result{background:#e2f0e8;padding:15px;border-radius:10px;margin-top:18px}
+small{color:#56766a}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🛒 PartaPrix V12</h1>
+<p>Les promos se partagent !</p>
+</header>
+
+<main>
+<section class="card">
+<h2>🔗 Ajouter une promotion</h2>
+
+<label for="url">Lien de la promotion</label>
+<input id="url" type="url" placeholder="https://..." required>
+
+<label for="product">Nom du produit</label>
+<input id="product" placeholder="Ex : Lessive">
+
+<label for="shop">Enseigne</label>
+<select id="shop">
+<option>Carrefour</option>
+<option>E.Leclerc</option>
+<option>Intermarché</option>
+<option>Auchan</option>
+<option>Lidl</option>
+<option>Autre</option>
+</select>
+
+<label for="type">Type de promotion</label>
+<select id="type">
+<option value="2plus1">2 achetés + 1 gratuit</option>
+<option value="half">-50 % sur le deuxième</option>
+<option value="lot">Lot de 3 à prix fixe</option>
+</select>
+
+<label for="price">Prix habituel d'un produit (€)</label>
+<input id="price" type="number" min="0.01" step="0.01" placeholder="Ex : 9">
+
+<label for="lotPrice">Prix du lot (€), si applicable</label>
+<input id="lotPrice" type="number" min="0.01" step="0.01" placeholder="Ex : 10">
+
+<button onclick="calculate()">Calculer la promotion</button>
+
+<div id="result" class="result" hidden></div>
+</section>
+</main>
+
+<script>
+function calculate(){
+const price=Number(document.getElementById('price').value);
+const type=document.getElementById('type').value;
+const lotPrice=Number(document.getElementById('lotPrice').value);
+const result=document.getElementById('result');
+
+if(!Number.isFinite(price)||price<=0){
+alert("Indique un prix habituel valide.");
+return;
+}
+
+let quantity,total;
+
+if(type==='2plus1'){
+quantity=3;
+total=price*2;
+}
+else if(type==='half'){
+quantity=2;
+total=price*1.5;
+}
+else{
+quantity=3;
+if(!Number.isFinite(lotPrice)||lotPrice<=0){
+alert("Indique le prix du lot.");
+return;
+}
+total=lotPrice;
+}
+
+const unit=total/quantity;
+const saving=price-unit;
+
+const euro=n=>n.toLocaleString('fr-FR',{
+style:'currency',currency:'EUR'
+});
+
+result.hidden=false;
+result.textContent=
+`Quantité : ${quantity} produits
+Prix total : ${euro(total)}
+Prix par produit : ${euro(unit)}
+Économie par produit : ${euro(saving)}`;
+
+result.style.whiteSpace='pre-line';
+}
+</script>
+
+</body>
+</html>
