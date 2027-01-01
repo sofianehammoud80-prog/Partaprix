@@ -41,4 +41,61 @@ const mark = () => {
 };
 addEventListener("hashchange", mark);
 mark();
+
+// Pastille "nouveau message" sur le bouton Groupes
+const badge = document.createElement("b");
+badge.style.cssText = "position:absolute;top:-2px;left:58%;background:#d92d20;color:#fff;border-radius:10px;padding:0 6px;font-size:12px";
+badge.hidden = true;
+nav.children[2].style.position = "relative";
+nav.children[2].append(badge);
+
+(async () => {
+  const sdk = "https://www.gstatic.com/firebasejs/13.5.1/firebase-";
+  const [A, U, F, C] = await Promise.all([import(sdk + "app.js"), import(sdk + "auth.js"), import(sdk + "firestore.js"), import(new URL("firebase-config.js", location.href))]);
+  const app = A.getApps().length ? A.getApp() : A.initializeApp(C.firebaseConfig);
+  const db = F.getFirestore(app);
+  const subs = new Map(), latest = new Map();
+  let uid, stopGroups;
+
+  const paint = () => {
+    const open = location.pathname.endsWith("v11-test.html") && !document.hidden ? document.getElementById("group")?.value : "";
+    let n = 0;
+    for (const [id, m] of latest) {
+      const key = "lu_" + uid + "_" + id;
+      let seen = 0;
+      try {
+        if (id === open) localStorage.setItem(key, m.time);
+        seen = Number(localStorage.getItem(key)) || 0;
+      } catch (e) {}
+      if (id !== open && m.author !== uid && m.time > seen) n++;
+    }
+    badge.textContent = n;
+    badge.hidden = !n;
+  };
+  document.addEventListener("change", paint);
+  document.addEventListener("visibilitychange", paint);
+
+  const drop = id => { subs.get(id)?.(); subs.delete(id); latest.delete(id); };
+  U.onAuthStateChanged(U.getAuth(app), user => {
+    stopGroups?.();
+    [...subs.keys()].forEach(drop);
+    uid = user?.uid;
+    paint();
+    if (!uid) return;
+    stopGroups = F.onSnapshot(F.query(F.collection(db, "v10_groups"), F.limit(100)), snap => {
+      const mine = new Set(snap.docs.filter(d => d.data().reservations?.[uid] > 0).map(d => d.id));
+      [...subs.keys()].filter(id => !mine.has(id)).forEach(drop);
+      for (const id of mine) {
+        if (subs.has(id)) continue;
+        const q = F.query(F.collection(db, "v10_groups", id, "messages"), F.orderBy("createdAt", "desc"), F.limit(1));
+        subs.set(id, F.onSnapshot(q, ms => {
+          const m = ms.docs[0]?.data();
+          if (m?.createdAt) latest.set(id, { time: m.createdAt.toMillis(), author: m.authorId });
+          paint();
+        }, () => drop(id)));
+      }
+      paint();
+    });
+  });
+})().catch(e => console.warn("Pastille indisponible", e));
 })();
