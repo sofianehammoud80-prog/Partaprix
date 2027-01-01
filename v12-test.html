@@ -111,6 +111,53 @@ Prix par produit : ${euro(unit)}
 result.style.whiteSpace='pre-line';
 }
 </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
 
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
+
+const button = document.createElement("button");
+const status = document.createElement("p");
+button.textContent = "Publier la promotion";
+button.disabled = true;
+$("result").after(button, status);
+
+onAuthStateChanged(auth, user => {
+  button.disabled = !user;
+  status.textContent = user ? "" : "Connectez-vous dans PartaPrix pour publier.";
+});
+
+button.onclick = async () => {
+  const data = {
+    url: $("url").value.trim(),
+    product: $("product").value.trim(),
+    shop: $("shop").value,
+    type: $("type").value,
+    price: Number($("price").value),
+    lotPrice: Number($("lotPrice").value) || 0,
+    authorId: auth.currentUser.uid,
+    createdAt: serverTimestamp()
+  };
+  if (!data.url.startsWith("https://") || !data.product || !(data.price > 0)
+      || (data.type === "lot" && !(data.lotPrice > 0))) {
+    status.textContent = "Vérifiez le lien (https), le produit et les prix.";
+    return;
+  }
+  button.disabled = true;
+  try {
+    await addDoc(collection(db, "v12_promotions"), data);
+    status.textContent = "Promotion publiée !";
+  } catch (e) {
+    status.textContent = "Échec : " + e.code;
+  }
+  button.disabled = false;
+};
+</script>
 </body>
 </html>
