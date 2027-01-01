@@ -29,7 +29,7 @@ small{color:#56766a}
 <h2>🔗 Ajouter une promotion</h2>
 
 <label for="url">Lien de la promotion</label>
-<input id="url" type="url" value="https://www.carrefour.fr/promotions" required>
+<input id="url" type="url" placeholder="https://..." required>
 
 <label for="product">Nom du produit</label>
 <input id="product" placeholder="Ex : Lessive">
@@ -162,7 +162,7 @@ button.onclick = async () => {
   <script type="module">
 import { getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, deleteDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const auth = getAuth(getApp());
 const db = getFirestore(getApp());
@@ -202,6 +202,37 @@ onAuthStateChanged(auth, user => {
       a.href = p.url;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
+      add(item, "br");
+      const label = add(item, "label", "Ville du groupe");
+      const city = add(label, "input");
+      city.maxLength = 80;
+      city.placeholder = "Ex : Villejuif";
+      const create = add(item, "button", "Créer un groupe");
+      const info = add(item, "p");
+      create.onclick = async () => {
+        const town = city.value.trim();
+        const quantity = p.type === "half" ? 2 : 3;
+        const raw = p.type === "2plus1" ? p.price * 2 : p.type === "half" ? p.price * 1.5 : p.lotPrice;
+        const total = Math.round(raw * 100) / 100;
+        if (!town || !(total > 0) || total > 10000) {
+          info.textContent = "Indiquez une ville (et vérifiez le prix).";
+          return;
+        }
+        create.disabled = true;
+        try {
+          const ref = await addDoc(collection(db, "v10_groups"), {
+            product: p.product.slice(0, 80), city: town, shop: p.shop, mode: "Acheter ensemble",
+            quantity, total, ownerId: user.uid, reservations: { [user.uid]: 1 },
+            reserved: 1, status: "open", createdAt: serverTimestamp()
+          });
+          info.textContent = "Groupe créé. ";
+          const chat = add(info, "a", "💬 Discuter avec le groupe");
+          chat.href = "v11-test.html#groupe=" + encodeURIComponent(ref.id);
+        } catch (e) {
+          info.textContent = "Échec : " + e.code;
+          create.disabled = false;
+        }
+      };
       if (p.authorId === user.uid) {
         add(item, "br");
         const b = add(item, "button", "Supprimer");
