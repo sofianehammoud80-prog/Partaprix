@@ -159,5 +159,61 @@ button.onclick = async () => {
   button.disabled = false;
 };
 </script>
+  <script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const auth = getAuth(getApp());
+const db = getFirestore(getApp());
+const types = { "2plus1": "2 achetés + 1 gratuit", half: "-50 % sur le deuxième", lot: "Lot de 3 à prix fixe" };
+const euro = n => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+
+const add = (parent, tag, text = "") => {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.append(el);
+  return el;
+};
+
+const section = add(document.querySelector("main"), "section");
+section.className = "card";
+add(section, "h2", "📋 Les promotions");
+const list = add(section, "div");
+let stop;
+
+onAuthStateChanged(auth, user => {
+  if (stop) stop();
+  list.textContent = user ? "Chargement…" : "Connectez-vous pour voir les promotions.";
+  if (!user) return;
+
+  const q = query(collection(db, "v12_promotions"), orderBy("createdAt", "desc"), limit(50));
+  stop = onSnapshot(q, snap => {
+    list.textContent = snap.empty ? "Aucune promotion pour le moment." : "";
+    snap.forEach(d => {
+      const p = d.data();
+      const item = add(list, "div");
+      item.className = "result";
+      add(item, "strong", `${p.product} (${p.shop})`);
+      add(item, "p", types[p.type] + " · " + (p.type === "lot"
+        ? "lot à " + euro(p.lotPrice)
+        : "prix habituel " + euro(p.price)));
+      const a = add(item, "a", "Voir la promotion");
+      a.href = p.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      if (p.authorId === user.uid) {
+        add(item, "br");
+        const b = add(item, "button", "Supprimer");
+        b.onclick = async () => {
+          if (!confirm("Supprimer cette promotion ?")) return;
+          try { await deleteDoc(doc(db, "v12_promotions", d.id)); }
+          catch (e) { alert("Échec : " + e.code); }
+        };
+      }
+    });
+  }, e => { list.textContent = "Échec : " + e.code; });
+});
+</script>
 </body>
 </html>
