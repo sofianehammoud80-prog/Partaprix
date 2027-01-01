@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PartaPrix · Accueil</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f2f8f4;color:#18362b}
+header{background:#086b49;color:#fff;padding:24px;text-align:center}
+main{max-width:600px;margin:auto;padding:16px}
+a.menu,button{display:block;width:100%;margin:12px 0;padding:18px;border-radius:14px;font:inherit;font-weight:700;text-align:center;text-decoration:none}
+a.menu{background:#fff;color:#075d40;border:2px solid #086b49}
+button{background:#086b49;color:#fff;border:0;cursor:pointer}
+[hidden]{display:none!important}
+p{text-align:center}
+</style>
+</head>
+<body>
+<header><h1>🛒 PartaPrix</h1><p>Les promos se partagent !</p></header>
+<main>
+<p id="account">Chargement…</p>
+<button id="login" hidden>Connexion Google</button>
+<a class="menu" href="v12-test.html">🏷️ Les promos</a>
+<a class="menu" href="v10-test.html">👥 Les groupes</a>
+<a class="menu" href="v11-test.html">💬 La messagerie</a>
+<p><small>Version de test : ne partagez ni téléphone ni adresse.</small></p>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const auth = getAuth(initializeApp(firebaseConfig));
+const $ = id => document.getElementById(id);
+
+onAuthStateChanged(auth, user => {
+  $("account").textContent = user ? "Bonjour " + (user.displayName || "") : "Connectez-vous pour commencer.";
+  $("login").hidden = !!user;
+});
+$("login").onclick = async () => {
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { $("account").textContent = "Échec de connexion : " + e.code; }
+};
+</script>
+</body>
+</html>
